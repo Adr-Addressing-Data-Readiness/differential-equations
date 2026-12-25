@@ -1,0 +1,3 @@
+<script>
+addEventListener("message",e=>{const h=e.data&&e.data.deCalcHeight;if(typeof h!=="number")return;document.querySelectorAll("iframe.calc").forEach(f=>{if(f.contentWindow===e.source)f.style.height=Math.min(2400,Math.max(200,Math.ceil(h)+4))+"px"})});
+</script>

@@ -1,0 +1,41 @@
+---
+title: "When should I add the milk?"
+---
+
+::: {.status}
+**Sample written by Claude** to show the format. It is not student work. Kind: a model. Chapter: 1.
+:::
+
+## What I noticed
+
+I pour a coffee, and I will drink it in ten minutes. I want it as hot as possible then. Should I add the cold milk now, or just before I drink?
+
+## The equation
+
+Let $T(t)$ be the temperature in °C, with $t$ in minutes. The coffee loses heat faster when it is much hotter than the room, so
+\[
+T' = -k(T - 20), \qquad T(t) = 20 + (T(0) - 20)\,e^{-kt}.
+\]
+
+- The room is at 20 °C.
+- $k = 0.05$ per minute is a guess for an open cup.
+- The cup holds 200 mL at 90 °C, and I add 50 mL of milk at 5 °C.
+- Mixing averages the temperatures by volume.
+
+## What it says
+
+**Milk first.** The mixture starts at $\dfrac{200 \cdot 90 + 50 \cdot 5}{250} = 73$ °C. After ten minutes it is at $20 + 53e^{-0.5} \approx 52.1$ °C.
+
+**Milk last.** The black coffee cools to $20 + 70e^{-0.5} \approx 62.5$ °C. Adding the milk brings it to $\dfrac{200 \cdot 62.46 + 50 \cdot 5}{250} \approx 51.0$ °C.
+
+Adding the milk first wins by about one degree. Hot coffee loses heat fastest, so cooling it early slows the loss.
+
+{{< calc tool="slope" f="-k(y - 20)" par="k=0.05:0:0.2" win="0,12,0,100" ic="0,73" title="Coffee cooling" >}}
+
+## What I am not sure about
+
+I kept the same $k$ for both cups. The fuller cup should cool a little more slowly, which would help the "milk first" side even more. Measuring $k$ with a kitchen thermometer would settle it.
+
+## Sources and help
+
+The cooling law is in [Chapter 1](../chapters/01-writing-down.qmd). Claude wrote this whole page as a sample.

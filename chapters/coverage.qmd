@@ -1,0 +1,68 @@
+---
+title: "How this site lines up with Diffy Qs"
+toc: false
+---
+
+::: {.status}
+Compiled by Claude, 25 December 2026, from the online table of contents of Diffy Qs.
+:::
+
+Jiří Lebl's [Notes on Diffy Qs](https://www.jirka.org/diffyqs/) is the full-length companion to this site. The last column shows how far this site has got with each section. "Covered" means objectives, formula and example.
+
+| Diffy Qs section | Chapter here | So far |
+|---|---|---|
+| [0.2 Introduction to differential equations](https://www.jirka.org/diffyqs/html/introde_section.html) | [1](01-writing-down.qmd) | covered |
+| [0.3 Classification](https://www.jirka.org/diffyqs/html/classification_section.html) | [1](01-writing-down.qmd) | covered |
+| [1.1 Integrals as solutions](https://www.jirka.org/diffyqs/html/integralsols_section.html) | [2](02-first-order.qmd) | link only |
+| [1.2 Slope fields](https://www.jirka.org/diffyqs/html/slopefields_section.html) | [1](01-writing-down.qmd) | covered |
+| [1.3 Separable equations](https://www.jirka.org/diffyqs/html/separable_section.html) | [2](02-first-order.qmd) | covered |
+| [1.4 Linear equations](https://www.jirka.org/diffyqs/html/intfactor_section.html) | [2](02-first-order.qmd) | covered |
+| [1.5 Substitution](https://www.jirka.org/diffyqs/html/substitution_section.html) | [2](02-first-order.qmd) | covered |
+| [1.6 Autonomous equations](https://www.jirka.org/diffyqs/html/auteq_section.html) | [2](02-first-order.qmd), [3](03-bifurcation.qmd) | covered |
+| [1.7 Euler's method](https://www.jirka.org/diffyqs/html/numer_section.html) | [1](01-writing-down.qmd) | covered |
+| [1.8 Exact equations](https://www.jirka.org/diffyqs/html/exact_section.html) | [2](02-first-order.qmd) | covered |
+| [1.9 First-order linear PDEs](https://www.jirka.org/diffyqs/html/fopde_section.html) | [10](10-fourier-pde.qmd) | constant speed only |
+| [2.1 Second-order linear ODEs](https://www.jirka.org/diffyqs/html/solinear_section.html) | [4](04-oscillation.qmd) | formula |
+| [2.2 Constant coefficients](https://www.jirka.org/diffyqs/html/sec_ccsol.html) | [4](04-oscillation.qmd) | formula and example |
+| [2.3 Higher-order linear ODEs](https://www.jirka.org/diffyqs/html/sec_hol.html) | [4](04-oscillation.qmd) | formula |
+| [2.4 Mechanical vibrations](https://www.jirka.org/diffyqs/html/sec_mv.html) | [4](04-oscillation.qmd) | formula and example |
+| [2.5 Nonhomogeneous equations](https://www.jirka.org/diffyqs/html/sec_nonhom.html) | [4](04-oscillation.qmd) | formula and example |
+| [2.6 Forced oscillations and resonance](https://www.jirka.org/diffyqs/html/forcedo_section.html) | [4](04-oscillation.qmd) | formula and example |
+| [3.1 Introduction to systems](https://www.jirka.org/diffyqs/html/sec_introtosys.html) | [5](05-linear-systems.qmd) | formula |
+| [3.2 Matrices and linear systems](https://www.jirka.org/diffyqs/html/sec_matrix.html) | [5](05-linear-systems.qmd) | link only |
+| [3.3 Linear systems of ODEs](https://www.jirka.org/diffyqs/html/linsystems_section.html) | [5](05-linear-systems.qmd) | formula |
+| [3.4 Eigenvalue method](https://www.jirka.org/diffyqs/html/eigenmethod_section.html) | [5](05-linear-systems.qmd) | formula and example |
+| [3.5 Two-dimensional systems](https://www.jirka.org/diffyqs/html/sec_twodimaut.html) | [5](05-linear-systems.qmd) | formula |
+| [3.6 Second-order systems](https://www.jirka.org/diffyqs/html/sol_section.html) | [5](05-linear-systems.qmd) | formula |
+| [3.7 Repeated eigenvalues](https://www.jirka.org/diffyqs/html/sec_multeigen.html) | [5](05-linear-systems.qmd) | formula |
+| [3.8 Matrix exponentials](https://www.jirka.org/diffyqs/html/sec_matexp.html) | [5](05-linear-systems.qmd) | formula |
+| [3.9 Nonhomogeneous systems](https://www.jirka.org/diffyqs/html/nonhomogsys_section.html) | [5](05-linear-systems.qmd) | formula |
+| [4.1 Boundary value problems](https://www.jirka.org/diffyqs/html/bvp_section.html) | [10](10-fourier-pde.qmd) | formula |
+| [4.2 The trigonometric series](https://www.jirka.org/diffyqs/html/ts_section.html) | [10](10-fourier-pde.qmd) | formula and example |
+| [4.3 More on the Fourier series](https://www.jirka.org/diffyqs/html/moreonfourier_section.html) | [10](10-fourier-pde.qmd) | formula |
+| [4.4 Sine and cosine series](https://www.jirka.org/diffyqs/html/sec_scs.html) | [10](10-fourier-pde.qmd) | one line |
+| [4.5 Applications of Fourier series](https://www.jirka.org/diffyqs/html/appoffourier_section.html) | [10](10-fourier-pde.qmd) | not yet |
+| [4.6 The heat equation](https://www.jirka.org/diffyqs/html/heateq_section.html) | [10](10-fourier-pde.qmd) | formula and example |
+| [4.7 The wave equation](https://www.jirka.org/diffyqs/html/we_section.html) | [10](10-fourier-pde.qmd) | not yet (separation of variables) |
+| [4.8 D'Alembert solution](https://www.jirka.org/diffyqs/html/dalemb_section.html) | [10](10-fourier-pde.qmd) | formula |
+| [4.9 Steady-state temperature](https://www.jirka.org/diffyqs/html/dirich_section.html) | [10](10-fourier-pde.qmd) | one line |
+| [4.10 Dirichlet problem in the circle](https://www.jirka.org/diffyqs/html/dirichdisc_section.html) | [10](10-fourier-pde.qmd) | one line |
+| [5.1 Sturm–Liouville problems](https://www.jirka.org/diffyqs/html/slproblems_section.html) | [10](10-fourier-pde.qmd) | formula |
+| [5.2 Higher-order eigenvalue problems](https://www.jirka.org/diffyqs/html/sec_appeig.html) | [10](10-fourier-pde.qmd) | not yet |
+| [5.3 Steady periodic solutions](https://www.jirka.org/diffyqs/html/sps_section.html) | [10](10-fourier-pde.qmd) | not yet |
+| [6.1 The Laplace transform](https://www.jirka.org/diffyqs/html/laplace_section.html) | [7](07-laplace.qmd) | formula |
+| [6.2 Derivatives and ODEs](https://www.jirka.org/diffyqs/html/transformsofders_section.html) | [7](07-laplace.qmd) | formula and example |
+| [6.3 Convolution](https://www.jirka.org/diffyqs/html/convolution_section.html) | [7](07-laplace.qmd) | formula |
+| [6.4 Dirac delta and impulse response](https://www.jirka.org/diffyqs/html/diracdelta_section.html) | [7](07-laplace.qmd) | formula |
+| [6.5 PDEs with the Laplace transform](https://www.jirka.org/diffyqs/html/laplacepde_section.html) | [7](07-laplace.qmd) | link only |
+| [7.1 Power series](https://www.jirka.org/diffyqs/html/powerseries_section.html) | [8](08-series.qmd) | link only |
+| [7.2 Series solutions](https://www.jirka.org/diffyqs/html/seriessols_section.html) | [8](08-series.qmd) | formula and example |
+| [7.3 Singular points and Frobenius](https://www.jirka.org/diffyqs/html/frobenius_section.html) | [8](08-series.qmd) | formula |
+| [8.1 Linearization](https://www.jirka.org/diffyqs/html/linearization_section.html) | [6](06-nonlinear-systems.qmd) | formula and example |
+| [8.2 Stability and classification](https://www.jirka.org/diffyqs/html/nlinstability_section.html) | [6](06-nonlinear-systems.qmd) | formula and example |
+| [8.3 Applications of nonlinear systems](https://www.jirka.org/diffyqs/html/nlinapps_section.html) | [6](06-nonlinear-systems.qmd) | formula |
+| [8.4 Limit cycles](https://www.jirka.org/diffyqs/html/limitcycles_section.html) | [6](06-nonlinear-systems.qmd) | formula |
+| [8.5 Chaos](https://www.jirka.org/diffyqs/html/sec_chaos.html) | [6](06-nonlinear-systems.qmd) | formula |
+| [A Linear algebra](https://www.jirka.org/diffyqs/html/linalg_appendix.html) | [5](05-linear-systems.qmd) | link only |
+
+Chapters 3, 9 and 11 go beyond Diffy Qs.

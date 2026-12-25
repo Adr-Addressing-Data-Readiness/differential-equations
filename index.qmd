@@ -1,0 +1,56 @@
+---
+title: "Differential Equations"
+subtitle: "A living textbook for MATH 311 and MATH 321, Trinity Western University"
+pagetitle: "Differential Equations"
+toc: false
+sidebar: false
+---
+
+```{=html}
+<figure id="hero">
+<canvas id="flow" role="img" aria-label="Phase plane of a damped pendulum with several trajectories"></canvas>
+<figcaption>Every way a pendulum with a little friction can move: angle across, speed up. Tap anywhere to let it go from there.</figcaption>
+</figure>
+<style>
+#hero{margin:1rem 0 1.6rem}#flow{display:block;width:100%;height:clamp(230px,42vw,400px);cursor:crosshair;touch-action:manipulation;border-bottom:2px solid #16243b}
+#hero figcaption{font-size:.95rem;color:#52637a;margin-top:.5rem}
+main.content{max-width:58rem!important}
+</style>
+<script>
+(()=>{const c=document.getElementById("flow"),g=c.getContext("2d"),K=.18,X=8.4,runs=[[-8.6,2.9],[-8.6,3.3],[8.6,-3.25],[8.6,-2.6],[3.3,.05],[-3.0,0]];let w,h,Y;
+const f=(x,y)=>[y,-Math.sin(x)-K*y],px=x=>(x+X)/(2*X)*w,py=y=>(Y-y)/(2*Y)*h;
+const path=(x,y)=>{const P=[[x,y]],d=.03;for(let i=0;i<1700;i++){const a=f(x,y),b=f(x+d/2*a[0],y+d/2*a[1]),e=f(x+d/2*b[0],y+d/2*b[1]),q=f(x+d*e[0],y+d*e[1]);x+=d/6*(a[0]+2*b[0]+2*e[0]+q[0]);y+=d/6*(a[1]+2*b[1]+2*e[1]+q[1]);P.push([x,y])}return P};
+const line=(P,n,col,wd)=>{g.strokeStyle=col;g.lineWidth=wd;g.beginPath();for(let i=0;i<Math.min(n,P.length);i++)g.lineTo(px(P[i][0]),py(P[i][1]));g.stroke()};
+const base=()=>{g.clearRect(0,0,w,h);g.strokeStyle="#a9b8c4";g.lineWidth=1.2;const s=w<600?20:26;for(let u=s/2;u<w;u+=s)for(let v=s/2;v<h;v+=s){const [a,b]=f(u/w*2*X-X,Y-v/h*2*Y);let dx=a*w/(2*X),dy=-b*h/(2*Y);const r=Math.hypot(dx,dy)||1;dx*=s*.33/r;dy*=s*.33/r;g.beginPath();g.moveTo(u-dx,v-dy);g.lineTo(u+dx,v+dy);g.stroke()}};
+const dots=()=>{for(let k=-2;k<=2;k++){g.beginPath();g.arc(px(k*Math.PI),py(0),6,0,7);g.fillStyle=k%2?"#fff":"#0b6e72";g.fill();g.lineWidth=2.4;g.strokeStyle=k%2?"#b3205e":"#0b6e72";g.stroke()}};
+let paths=runs.map(r=>path(...r)),anim=0;
+const draw=n=>{base();paths.forEach((P,i)=>line(P,i==paths.length-1?n:1e9,"#b3205e",i==paths.length-1&&n<1e9?2.8:1.7));dots()};
+const size=()=>{const d=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;Y=Math.min(4,Math.max(3.4,X*h/w));c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);draw(1e9)};
+c.addEventListener("click",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/w*2*X-X,y=Y-(e.clientY-r.top)/h*2*Y;paths.push(path(x,y));if(paths.length>9)paths.shift();cancelAnimationFrame(anim);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return draw(1e9);let n=0;const go=()=>{n+=14;draw(n);if(n<1700)anim=requestAnimationFrame(go)};go()});
+addEventListener("resize",size);size()})();
+</script>
+```
+
+::: {.status}
+First version, 25 December 2026. The pages are drafts written by Claude; Dr. Tse has not checked them yet.
+:::
+
+A differential equation says how something changes. Writing one down for what you see, and reading what it says, matters more here than solving it by hand.
+
+## Where to start
+
+- **[Chapters](chapters/index.qmd).** Objectives, key formulas and the smallest useful examples.
+- **[Calculators](calculators/index.qmd).** Slope fields, phase planes, solution graphs and matrices, in one file that works offline. Take a copy and make it yours.
+- **[From the class](examples/index.qmd).** Models and examples made by students.
+- **[Contribute](contribute/index.qmd).** Send in your own.
+
+## The eleven chapters
+
+| | |
+|---|---|
+| Models | [1. Writing down a differential equation](chapters/01-writing-down.qmd) |
+| One variable | [2. First-order equations](chapters/02-first-order.qmd), [3. When equilibria change](chapters/03-bifurcation.qmd) |
+| Motion | [4. Oscillation](chapters/04-oscillation.qmd), [5. Linear systems](chapters/05-linear-systems.qmd), [6. Nonlinear systems and chaos](chapters/06-nonlinear-systems.qmd) |
+| Methods | [7. The Laplace transform](chapters/07-laplace.qmd), [8. Series and singular points](chapters/08-series.qmd), [9. Small parameters](chapters/09-small-parameters.qmd) |
+| MATH 321 | [10. Fourier series and partial differential equations](chapters/10-fourier-pde.qmd) |
+| Beyond | [11. Noise, memory and agents](chapters/11-noise-memory-agents.qmd) |

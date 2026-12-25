@@ -1,0 +1,98 @@
+---
+title: "4. Oscillation"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+::: {.phenomenon}
+Pull a spring and let go. Three numbers decide what follows: the mass, the friction and the stiffness. Now push it regularly, and at the right rhythm a small push makes a large motion.
+\[
+mx'' + cx' + kx = F(t)
+\]
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Write the equation of a mass on a spring, and say what each term does.
+- Solve a constant-coefficient equation from its characteristic roots.
+- Recognise overdamped, critically damped and underdamped motion from the roots.
+- Find a particular solution for polynomial, exponential, sine and cosine forcing.
+- Explain resonance, and how damping limits it.
+:::
+
+## Linear equations: the shape of every answer
+
+::: {.formula}
+For $y'' + p(t)y' + q(t)y = g(t)$,
+\[
+y = C_1y_1 + C_2y_2 + y_p .
+\]
+Here $y_1$ and $y_2$ solve the equation with $g = 0$ and are linearly independent, which means the Wronskian $W = y_1y_2' - y_1'y_2$ is not zero. Any one solution of the full equation will do for $y_p$.
+:::
+
+## Constant coefficients
+
+::: {.formula}
+Try $y = e^{rt}$ in $ay'' + by' + cy = 0$. Then $ar^2 + br + c = 0$.
+
+| Roots | Solutions |
+|---|---|
+| Real, $r_1 \ne r_2$ | $e^{r_1t},\; e^{r_2t}$ |
+| Repeated, $r$ | $e^{rt},\; te^{rt}$ |
+| Complex, $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t,\; e^{\alpha t}\sin\beta t$ |
+
+The same idea works at any order. A root repeated $k$ times gives $e^{rt}, te^{rt}, \ldots, t^{k-1}e^{rt}$.
+:::
+
+::: {.example}
+**Example: $x'' + 2x' + 5x = 0$, $x(0) = 1$, $x'(0) = 1$.** The roots are $-1 \pm 2i$, so
+\[
+x = e^{-t}(\cos 2t + B\sin 2t), \qquad x'(0) = -1 + 2B = 1 \;\Rightarrow\; B = 1 .
+\]
+The real part $-1$ is the decay and the imaginary part $2$ is the rhythm.
+:::
+
+## Forcing
+
+::: {.formula}
+**Undetermined coefficients:** guess $y_p$ in the same family as $g$. If the guess already solves the equation with $g = 0$, multiply it by $t$.
+
+**Variation of parameters**, for any $g$:
+\[
+y_p = -y_1\int \frac{y_2\,g}{W}\,dt + y_2\int \frac{y_1\,g}{W}\,dt .
+\]
+:::
+
+::: {.example}
+**Example: resonance.** For $x'' + 4x = \cos 2t$, the forcing has the natural frequency 2. The usual guess fails, so multiply it by $t$:
+\[
+x_p = \tfrac14\,t\sin 2t .
+\]
+The amplitude grows without limit.
+:::
+
+## Resonance with damping
+
+::: {.formula}
+For $x'' + 2px' + \omega_0^2x = \dfrac{F_0}{m}\cos\omega t$, the steady motion has amplitude
+\[
+A(\omega) = \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2p\omega)^2}},
+\]
+which is largest at $\omega = \sqrt{\omega_0^2 - 2p^2}$ when $2p^2 < \omega_0^2$.
+:::
+
+Move $w$ through 1 and watch the height. Then lower the damping $c$.
+
+{{< calc tool="graphs" f="y" g="-x - c y + F cos(w t)" par="c=0.2:0:2,F=1:0:3,w=1:0:3" ic="0,0" T="60" view="t0" title="A forced, damped spring" >}}
+
+## Read further
+
+- Diffy Qs: [second-order linear](https://www.jirka.org/diffyqs/html/solinear_section.html), [constant coefficients](https://www.jirka.org/diffyqs/html/sec_ccsol.html), [higher order](https://www.jirka.org/diffyqs/html/sec_hol.html), [vibrations](https://www.jirka.org/diffyqs/html/sec_mv.html), [nonhomogeneous](https://www.jirka.org/diffyqs/html/sec_nonhom.html), [resonance](https://www.jirka.org/diffyqs/html/forcedo_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 4 and 8
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

@@ -1,0 +1,89 @@
+---
+title: "7. The Laplace transform"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+::: {.phenomenon}
+A switch is thrown at $t = 1$. A hammer strikes at $t = 2$. The forcing is not smooth, but the system does not mind. The Laplace transform handles switches and blows with the same algebra.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Write switches and impulses with $u(t - a)$ and $\delta(t - a)$.
+- Transform an initial value problem, solve it by algebra, and transform back with a table.
+- Read stability from the poles of the transfer function.
+- Explain what the impulse response is, and why it determines every other response.
+:::
+
+## Definition and table
+
+::: {.formula}
+\[
+F(s) = \mathcal L\{f\}(s) = \int_0^\infty e^{-st}f(t)\,dt
+\]
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $1$ | $\dfrac1s$ |
+| $t^n$ | $\dfrac{n!}{s^{n+1}}$ |
+| $e^{at}$ | $\dfrac{1}{s - a}$ |
+| $\cos\omega t$ | $\dfrac{s}{s^2 + \omega^2}$ |
+| $\sin\omega t$ | $\dfrac{\omega}{s^2 + \omega^2}$ |
+| $e^{at}f(t)$ | $F(s - a)$ |
+| $u(t - a)$ | $\dfrac{e^{-as}}{s}$ |
+| $\delta(t - a)$ | $e^{-as}$ |
+
+The entries for $u$ and $\delta$ need $a \ge 0$.
+:::
+
+## The rules that do the work
+
+::: {.formula}
+\[
+\begin{aligned}
+\mathcal L\{f'\} &= sF(s) - f(0) \\
+\mathcal L\{f''\} &= s^2F(s) - sf(0) - f'(0) \\
+\mathcal L\{u(t-a)f(t-a)\} &= e^{-as}F(s) \\
+\mathcal L\Big\{\int_0^t f(\tau)\,g(t-\tau)\,d\tau\Big\} &= F(s)\,G(s)
+\end{aligned}
+\]
+:::
+
+::: {.example}
+**Example: a switch at $t = 1$.** Solve $x' + x = u(t - 1)$, $x(0) = 0$.
+\[
+sX + X = \frac{e^{-s}}{s} \;\Rightarrow\; X = e^{-s}\left(\frac1s - \frac1{s+1}\right) \;\Rightarrow\; x = u(t-1)\left(1 - e^{-(t-1)}\right).
+\]
+Nothing happens until $t = 1$. Then $x$ rises towards 1.
+:::
+
+In the calculator, `step(t - 1)` means $u(t - 1)$.
+
+{{< calc tool="slope" f="step(t - 1) - y" win="0,6,-0.5,1.5" ic="0,0" title="A switch at t = 1" >}}
+
+## Transfer function and impulse response
+
+::: {.formula}
+For $ax'' + bx' + cx = f(t)$ starting at rest,
+\[
+X(s) = H(s)\,F(s), \qquad H(s) = \frac{1}{as^2 + bs + c}.
+\]
+The poles of $H$ are the characteristic roots. The function $h = \mathcal L^{-1}\{H\}$ is the response to $\delta(t)$, and
+\[
+x(t) = \int_0^t h(t - \tau)f(\tau)\,d\tau .
+\]
+:::
+
+Read the last line as a sum: the forcing is a row of small hammer blows, and the response adds up what each one left behind.
+
+## Read further
+
+- Diffy Qs: [the transform](https://www.jirka.org/diffyqs/html/laplace_section.html), [derivatives and ODEs](https://www.jirka.org/diffyqs/html/transformsofders_section.html), [convolution](https://www.jirka.org/diffyqs/html/convolution_section.html), [delta and impulse](https://www.jirka.org/diffyqs/html/diracdelta_section.html), [PDEs with the transform](https://www.jirka.org/diffyqs/html/laplacepde_section.html), [longer table](https://www.jirka.org/diffyqs/html/laplacelist_appendix.html)
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

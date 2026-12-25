@@ -1,0 +1,105 @@
+---
+title: "6. Nonlinear systems and chaos"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. **Chaos is one of three ideas to master.**
+:::
+
+::: {.phenomenon}
+Two species compete, a heart keeps its beat, and the weather refuses to be predicted. None of these has a formula for its solution. Each can be understood by finding the equilibria, zooming in, and then asking what happens in between.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Find the equilibria of a two-variable system from its nullclines.
+- Linearise at an equilibrium and classify it.
+- Say when the linearisation can be trusted, and when it cannot.
+- Use a conserved quantity to draw trajectories.
+- Recognise a limit cycle, and explain how it differs from a centre.
+- Explain sensitive dependence, and why it limits prediction although the equations contain no chance.
+:::
+
+## Linearisation
+
+::: {.formula}
+For $x' = f(x, y)$, $y' = g(x, y)$ with equilibrium $(x^*, y^*)$, the small displacement $\vec u$ from the equilibrium satisfies
+\[
+\vec u\,' \approx J\vec u, \qquad J = \begin{bmatrix} \dfrac{\partial f}{\partial x} & \dfrac{\partial f}{\partial y} \\[2ex] \dfrac{\partial g}{\partial x} & \dfrac{\partial g}{\partial y} \end{bmatrix}_{(x^*, y^*)} .
+\]
+If no eigenvalue of $J$ has real part zero, the nonlinear portrait near the equilibrium looks like the linear one. If $J$ gives a **centre**, the linearisation cannot decide.
+:::
+
+::: {.aside-note}
+**New to partial derivatives?** $\dfrac{\partial f}{\partial x}$ means: differentiate $f$ with respect to $x$ and treat $y$ as a constant. Zoom in far enough on a smooth function of two variables and it looks like $f(x^*, y^*) + \dfrac{\partial f}{\partial x}(x - x^*) + \dfrac{\partial f}{\partial y}(y - y^*)$.
+:::
+
+::: {.example}
+**Example: two competing species.**
+\[
+x' = x(3 - x - 2y), \qquad y' = y(2 - x - y)
+\]
+The equilibria are $(0,0)$, $(3,0)$, $(0,2)$ and $(1,1)$. At $(1,1)$,
+\[
+J = \begin{bmatrix} -1 & -2 \\ -1 & -1 \end{bmatrix}, \qquad \det J = -1 < 0,
+\]
+so coexistence is a saddle. Except for special starting points, one species wins, and the start decides which.
+:::
+
+{{< calc tool="phase" f="x(3 - x - 2y)" g="y(2 - x - y)" win="-0.3,4,-0.3,3.3" ic="2,2.2" title="Two competing species" >}}
+
+## Conserved quantities
+
+::: {.formula}
+If $\dfrac{d}{dt}E(x, y) = 0$ along solutions, every trajectory stays on a level curve of $E$. For the pendulum $\theta'' + \sin\theta = 0$,
+\[
+E = \tfrac12(\theta')^2 - \cos\theta .
+\]
+:::
+
+Predator and prey, $x' = ax - bxy$ and $y' = -cy + dxy$, also have a conserved quantity. Their equilibrium $(c/d,\, a/b)$ is therefore a true centre, with period close to $2\pi/\sqrt{ac}$ nearby.
+
+## Limit cycles
+
+::: {.formula}
+A **limit cycle** is an isolated closed trajectory. In the van der Pol equation
+\[
+x'' - \mu(1 - x^2)x' + x = 0, \qquad \mu > 0,
+\]
+small motions grow, large motions shrink, and every nonzero solution approaches the same cycle.
+
+**No closed trajectories** lie in a region without holes where $\dfrac{\partial f}{\partial x} + \dfrac{\partial g}{\partial y}$ keeps one sign.
+:::
+
+{{< calc tool="phase" f="y" g="mu(1 - x^2) y - x" par="mu=1:0:4" win="-4,4,-5,5" ic="0.3,0" title="The van der Pol limit cycle" >}}
+
+## Chaos
+
+::: {.formula}
+**The Lorenz equations**
+\[
+x' = \sigma(y - x), \qquad y' = x(\rho - z) - y, \qquad z' = xy - \beta z .
+\]
+For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$, two solutions that start a distance $\delta_0$ apart separate like
+\[
+\delta(t) \approx \delta_0\,e^{\lambda t}, \qquad \lambda \approx 0.9,
+\]
+until the gap is as large as the attractor itself.
+:::
+
+Each extra digit of accuracy in the start buys only about $\ln 10/0.9 \approx 2.6$ more units of time. An autonomous system needs at least three variables to do this, because in the plane trajectories cannot cross and so have no room.
+
+The two solutions below start 0.001 apart.
+
+{{< calc tool="graphs" f="sigma(y - x)" g="x(rho - z) - y" h="x y - beta z" par="sigma=10:0:20,rho=28:0:40,beta=2.6667:0:5" ic="1,1,1" T="30" view="t0" shift="0.001" title="Sensitive dependence in the Lorenz equations" >}}
+
+## Read further
+
+- Diffy Qs: [linearization](https://www.jirka.org/diffyqs/html/linearization_section.html), [stability](https://www.jirka.org/diffyqs/html/nlinstability_section.html), [applications](https://www.jirka.org/diffyqs/html/nlinapps_section.html), [limit cycles](https://www.jirka.org/diffyqs/html/limitcycles_section.html), [chaos](https://www.jirka.org/diffyqs/html/sec_chaos.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 9, 13, 14 and 15
+- Towards graduate study: Lyapunov exponents, strange attractors, Poincaré maps
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

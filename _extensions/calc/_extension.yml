@@ -1,0 +1,6 @@
+title: Calculator embed
+author: Claude
+version: 0.1.0
+contributes:
+  shortcodes:
+    - calc.lua
