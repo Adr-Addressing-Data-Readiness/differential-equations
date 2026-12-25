@@ -1,0 +1,12 @@
+---
+title: "From the class"
+toc: false
+---
+
+Models, examples and links sent in by students. Each one shows how far it has been checked.
+
+| Piece | Chapter | Status |
+|---|---|---|
+| [When should I add the milk?](sample-milk-in-coffee.qmd) | 1 | Sample by Claude, not student work |
+
+The first student piece could be yours. [Contribute](../contribute/index.qmd)

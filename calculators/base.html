@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The next line blocks every network request. Keep it: a calculator used in a test must work offline. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Base calculator for differential equations</title>
+<style>
+:root{--ink:#16243b;--soft:#52637a;--line:#c9d4dc;--mist:#eef3f5;--paper:#fff;--field:#8fa2b1;--stable:#0b6e72;--sol:#b3205e;--third:#a86500;--fourth:#3f55a5;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{padding:.7rem .9rem .2rem}
+h1{font-size:1.1rem;margin:0}
+header p{margin:.1rem 0 0;color:var(--soft);font-size:.86rem}
+body.embed header,body.embed nav{display:none}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem .9rem;border-bottom:1px solid var(--line)}
+button{font:inherit;color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:4px;padding:.4rem .7rem;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+nav button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--stable);outline-offset:1px}
+main{padding:.7rem .9rem 1rem}
+.tool{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.tool{grid-template-columns:minmax(0,3fr) minmax(250px,2fr)}.tool .plot{grid-row:1/span 2}}
+canvas{display:block;width:100%;border:1px solid var(--line);touch-action:manipulation;cursor:crosshair;background:#fff}
+.eq{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.eq label{font-family:"STIX Two Text",Cambria,Georgia,serif;font-style:italic;font-size:1.1rem;white-space:nowrap;min-width:2.6em;text-align:right}
+input,select{font:inherit;color:inherit;border:1px solid #8b9bab;border-radius:4px;padding:.35rem .45rem;min-height:38px;background:#fff;min-width:0}
+.eq input{flex:1;font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:1.05rem}
+input.bad{border-color:var(--sol);background:#fdf1f6}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;margin:.4rem 0}
+.row label{display:inline-flex;align-items:center;gap:.3rem}
+.num{width:5.2em}
+.par{display:grid;grid-template-columns:2.2em 5em 3.8em 1fr 3.8em;gap:.35rem;align-items:center;margin:.3rem 0}
+.par input[type=number]{width:100%;padding:.2rem .3rem}.par .lim{font-size:.8rem;color:var(--soft)}
+.par b{font-family:"STIX Two Text",Cambria,Georgia,serif;font-style:italic;text-align:right}
+input[type=range]{width:100%;padding:0;border:0;accent-color:var(--stable)}
+.out{background:var(--mist);padding:.55rem .7rem;font-size:.93rem;overflow-wrap:anywhere}
+.out p{margin:.15rem 0}.out .err{color:var(--sol);font-weight:600}
+.out table{border-collapse:collapse}.out td,.out th{padding:.1rem .8rem .1rem 0;text-align:left;font-weight:400;font-variant-numeric:tabular-nums}
+details{margin-top:.5rem}summary{cursor:pointer;color:var(--stable);min-height:32px}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;border:2px solid var(--sol);margin-right:.35em}.dot.s{background:var(--stable);border-color:var(--stable)}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub"></p></header>
+<nav role="tablist" aria-label="Tools"></nav>
+<main id="main"></main>
+<script>
+"use strict";
+/* ------------------------------------------------------------------
+   CHANGE THIS PART FIRST to make the calculator yours.
+   tools: remove or reorder to suit you.
+   presets: the equations each tool opens with.
+------------------------------------------------------------------- */
+const CONFIG = {
+  name: "Base calculator for differential equations",
+  owner: "Shared by the whole class",
+  version: "0.1 (25 Dec 2026)",
+  tools: ["slope", "bifurcation", "phase", "graphs", "matrix"],
+  presets: {
+    slope:       { f: "r y (1 - y/K)", par: "r=1,K=2", win: "0,8,-0.5,3", ic: "0,0.2" },
+    bifurcation: { f: "y (1 - y) - h", p: "h", par: "h=0.1:-0.1:0.4", win: "-0.5,1.5" },
+    phase:       { f: "y", g: "-sin(x) - c y", par: "c=0.2:0:2", win: "-7,7,-4,4", ic: "-6,2.5" },
+    graphs:      { f: "y", g: "-x - c y + F cos(w t)", par: "c=0.2:0:2,F=1:0:3,w=1:0:3", ic: "0,0", T: "50" },
+    matrix:      { m: "1,2,2,1" }
+  }
+};
+/* ===== MATHS START (no page elements used here) ===== */
+const FUN = {sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,ln:Math.log,log:Math.log,sqrt:Math.sqrt,abs:Math.abs,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,step:x=>x>=0?1:0,sign:Math.sign};
+const CONST = {e:Math.E,pi:Math.PI,"π":Math.PI};
+const GREEK = ["alpha","beta","gamma","delta","epsilon","kappa","lambda","mu","omega","sigma","theta","rho","tau","phi"];
+function tokenize(s){
+  s = s.replace(/[−–]/g,"-").replace(/[·×]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3");
+  const out=[]; let i=0;
+  while(i<s.length){
+    const r=s.slice(i); let m;
+    if(m=/^\s+/.exec(r)){i+=m[0].length;continue}
+    if(m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(r)){out.push({k:"n",v:parseFloat(m[0])});i+=m[0].length;continue}
+    if(m=/^[\p{L}][\p{L}0-9_]*/u.exec(r)){splitName(m[0]).forEach(v=>out.push({k:"id",v}));i+=m[0].length;continue}
+    if("+-*/^()".includes(r[0])){out.push({k:r[0]});i++;continue}
+    throw Error("I can't read “"+r[0]+"”.");
+  }
+  return out;
+}
+function splitName(w){
+  if(/^a(sin|cos|tan)$/.test(w)) throw Error("Write arc"+w.slice(1)+"(…) for the inverse, or a*"+w.slice(1)+"(…) for a product.");
+  if(/[0-9_]/.test(w)) return [w];
+  const known=[...Object.keys(FUN),...Object.keys(CONST),...GREEK].sort((a,b)=>b.length-a.length), out=[];
+  while(w){ const k=known.find(n=>n.length>1&&w.startsWith(n))||[...w][0]; out.push(k); w=w.slice(k.length) }
+  return out;
+}
+function parse(src){
+  const T=tokenize(src); let p=0; const names=new Set();
+  if(!T.length) throw Error("Type an expression.");
+  const peek=()=>T[p]?T[p].k:null;
+  function expr(){let a=term();while(peek()=="+"||peek()=="-"){const o=T[p++].k,b=term(),c=a;a=o=="+"?v=>c(v)+b(v):v=>c(v)-b(v)}return a}
+  function term(){let a=unary();for(;;){const k=peek(),c=a;
+    if(k=="*"){p++;const b=unary();a=v=>c(v)*b(v)}
+    else if(k=="/"){p++;const b=unary();a=v=>c(v)/b(v)}
+    else if(k=="n"||k=="id"||k=="("){const b=power();a=v=>c(v)*b(v)}
+    else return a}}
+  function unary(){if(peek()=="-"){p++;const a=unary();return v=>-a(v)}if(peek()=="+"){p++;return unary()}return power()}
+  function power(){const a=atom();if(peek()=="^"){p++;const b=unary();return v=>Math.pow(a(v),b(v))}return a}
+  function atom(){const t=T[p++];
+    if(!t) throw Error("The expression stops too early.");
+    if(t.k=="n") return ()=>t.v;
+    if(t.k=="("){const a=expr();if(peek()!=")")throw Error("A closing bracket is missing.");p++;return a}
+    if(t.k=="id"){
+      if(FUN[t.v]){if(peek()!="(")throw Error("Write "+t.v+"(…) with brackets.");p++;const a=expr();if(peek()!=")")throw Error("A closing bracket is missing.");p++;const f=FUN[t.v];return v=>f(a(v))}
+      if(t.v in CONST){const c=CONST[t.v];return ()=>c}
+      names.add(t.v);const n=t.v;return v=>v[n]}
+    throw Error("Something is missing before “"+t.k+"”.")}
+  const f=expr();
+  if(p<T.length) throw Error("There is an extra “"+(T[p].k)+"”.");
+  return {f,names};
+}
+/* Dormand–Prince 5(4) with step control. rhs(t,Y) returns an array. */
+function solve(rhs,t0,Y0,t1,o={}){
+  const n=Y0.length,dir=Math.sign(t1-t0)||1,span=Math.abs(t1-t0),hmax=o.hmax||span/250,big=o.big||1e7,tol=o.tol||1e-8,max=o.max||60000;
+  let t=t0,Y=Y0.slice(),h=Math.min(hmax,span/1000)||0; const ts=[t],Ys=[Y.slice()]; let end="done",steps=0;
+  const add=(...a)=>{const r=new Array(n);for(let i=0;i<n;i++){let s=Y[i];for(let j=0;j<a.length;j+=2)s+=dir*h*a[j]*a[j+1][i];r[i]=s}return r};
+  let k1=rhs(t,Y);
+  if(!k1.every(isFinite)) return {ts,Ys,end:"undefined",t};
+  while(Math.abs(t-t0)<span*(1-1e-13)){
+    if(steps++>max){end="slow";break}
+    h=Math.min(h,hmax,span-Math.abs(t-t0)); const d=dir*h;
+    const k2=rhs(t+d/5,add(1/5,k1)),k3=rhs(t+3*d/10,add(3/40,k1,9/40,k2)),k4=rhs(t+4*d/5,add(44/45,k1,-56/15,k2,32/9,k3)),
+      k5=rhs(t+8*d/9,add(19372/6561,k1,-25360/2187,k2,64448/6561,k3,-212/729,k4)),
+      k6=rhs(t+d,add(9017/3168,k1,-355/33,k2,46732/5247,k3,49/176,k4,-5103/18656,k5)),
+      Z=add(35/384,k1,500/1113,k3,125/192,k4,-2187/6784,k5,11/84,k6),k7=rhs(t+d,Z);
+    let er=0;for(let i=0;i<n;i++){const e=h*(71/57600*k1[i]-71/16695*k3[i]+71/1920*k4[i]-17253/339200*k5[i]+22/525*k6[i]-k7[i]/40);er=Math.max(er,Math.abs(e)/(tol*(1+Math.max(Math.abs(Y[i]),Math.abs(Z[i])))))}
+    if(!(er<=1)||!Z.every(isFinite)){h*=isFinite(er)?Math.max(.1,.9*Math.pow(er,-.2)):.1;if(h<1e-13*(1+Math.abs(t))){end=Math.max(...Y.map(Math.abs))>1e3?"blowup":"stuck";break}continue}
+    t+=d;Y=Z;k1=k7;ts.push(t);Ys.push(Y.slice());
+    if(Math.max(...Y.map(Math.abs))>big){end="blowup";break}
+    h*=Math.min(5,.9*Math.pow(Math.max(er,1e-10),-.2));
+  }
+  return {ts,Ys,end,t};
+}
+/* Zeros of g on [a,b], with the sign of g on each side. */
+function zeros(g,a,b,N=2000){
+  const out=[],w=b-a,d=w/N,xs=[],v=[];let sc=0;
+  for(let i=-1;i<=N+1;i++){const x=a+(i+.0137)*d;xs.push(x);const y=g(x);v.push(y);if(isFinite(y))sc=Math.max(sc,Math.abs(y))}
+  sc=Math.min(sc,1e6)||1;
+  const push=x=>{if(x<a-1e-9*w||x>b+1e-9*w)return;if(Math.abs(x)<1e-9*w)x=0;if(out.some(o=>Math.abs(o.x-x)<1.5*d))return;const L=Math.sign(g(x-1.2*d)),R=Math.sign(g(x+1.2*d));out.push({x,type:L>0&&R<0?"stable":L<0&&R>0?"unstable":"half-stable"})};
+  for(let i=1;i<v.length;i++){
+    let p=xs[i-1],q=xs[i],fp=v[i-1],fq=v[i];
+    if(fp===0){push(p);continue}
+    if(fp*fq<0){for(let k=0;k<60;k++){const m=(p+q)/2,fm=g(m);if(fm===0){p=q=m;break}if(fp*fm<0){q=m}else{p=m;fp=fm}}const m=(p+q)/2;if(Math.abs(g(m))<1e-5*sc)push(m)}
+    else if(i+1<v.length&&Math.abs(fq)<Math.abs(fp)&&Math.abs(fq)<=Math.abs(v[i+1])&&fq*v[i+1]>0){
+      let l=xs[i-1],r=xs[i+1];for(let k=0;k<80;k++){const m1=l+(r-l)/3,m2=r-(r-l)/3;if(Math.abs(g(m1))<Math.abs(g(m2)))r=m2;else l=m1}
+      const m=(l+r)/2;if(Math.abs(g(m))<1e-9*sc)push(m)}
+  }
+  return out.sort((p,q)=>p.x-q.x);
+}
+function eig2(a,b,c,d){
+  const tr=a+d,det=a*d-b*c,disc=tr*tr-4*det,sc=Math.max(Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d),1e-300),eps=1e-9*sc*sc;
+  let kind,l1,l2;
+  if(disc<-eps){const re=tr/2,im=Math.sqrt(-disc)/2;kind="complex";l1={re,im};l2={re,im:-im}}
+  else{const s=Math.sqrt(Math.max(0,disc));kind=disc<=eps?"repeated":"real";l1={re:(tr+s)/2,im:0};l2={re:(tr-s)/2,im:0}}
+  const vec=l=>{let v=Math.abs(b)>1e-12*sc?[b,l-a]:Math.abs(c)>1e-12*sc?[l-d,c]:(Math.abs(l-a)<=Math.abs(l-d)?[1,0]:[0,1]);const m=Math.abs(v[0])>1e-12*sc?v[0]:v[1];return v.map(x=>x/m)};
+  let vs=[];
+  if(kind=="real"){vs=[vec(l1.re),vec(l2.re)]}
+  else if(kind=="repeated"){vs=(Math.abs(b)<1e-12*sc&&Math.abs(c)<1e-12*sc)?[[1,0],[0,1]]:[vec(l1.re)]}
+  const z=1e-9*sc;let type;
+  if(Math.abs(det)<1e-9*sc*sc) type="degenerate: a zero eigenvalue";
+  else if(det<0) type="saddle, unstable";
+  else if(kind=="complex") type=Math.abs(tr)<z?"centre":tr<0?"spiral, stable":"spiral, unstable";
+  else type=(kind=="repeated"?(vs.length==2?"star node":"improper node"):"node")+(tr<0?", stable":", unstable");
+  return {tr,det,disc,kind,l1,l2,vs,type};
+}
+function expm2(a,b,c,d,t){
+  const m=(a+d)/2,q=m*m-(a*d-b*c),E=Math.exp(m*t);let C,S;
+  const w=Math.sqrt(Math.abs(q));
+  if(w*Math.abs(t)<1e-7){C=1;S=t}else if(q>0){C=Math.cosh(w*t);S=Math.sinh(w*t)/w}else{C=Math.cos(w*t);S=Math.sin(w*t)/w}
+  return [E*(C+S*(a-m)),E*S*b,E*S*c,E*(C+S*(d-m))];
+}
+function jac(F,x,y){const h=1e-5*(1+Math.abs(x)),k=1e-5*(1+Math.abs(y)),p=F(x+h,y),q=F(x-h,y),r=F(x,y+k),s=F(x,y-k);return [(p[0]-q[0])/(2*h),(r[0]-s[0])/(2*k),(p[1]-q[1])/(2*h),(r[1]-s[1])/(2*k)]}
+function equilibria(F,W){
+  const [x0,x1,y0,y1]=W,out=[],N=24,wx=x1-x0,wy=y1-y0;
+  for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){
+    let x=x0+wx*(i+.013)/N,y=y0+wy*(j+.017)/N,ok=false;
+    for(let k=0;k<40;k++){const v=F(x,y);if(!v.every(isFinite))break;const J=jac(F,x,y),D=J[0]*J[3]-J[1]*J[2];if(!isFinite(D)||D===0){ok=Math.hypot(...v)<1e-10;break}
+      const dx=(v[0]*J[3]-v[1]*J[1])/D,dy=(J[0]*v[1]-J[2]*v[0])/D;x-=dx;y-=dy;if(Math.abs(x-x0)>5*wx||Math.abs(y-y0)>5*wy)break;
+      if(Math.abs(dx)<1e-11*(1+wx)&&Math.abs(dy)<1e-11*(1+wy)){const r=F(x,y);ok=Math.hypot(...r)<1e-8;break}}
+    if(!ok||x<x0-1e-9*wx||x>x1+1e-9*wx||y<y0-1e-9*wy||y>y1+1e-9*wy)continue;
+    if(Math.abs(x)<1e-9)x=0;if(Math.abs(y)<1e-9)y=0;
+    if(!out.some(o=>Math.hypot((o.x-x)/wx,(o.y-y)/wy)<1e-4)){const J=jac(F,x,y).map(v=>Math.abs(v)<1e-8?0:v);out.push({x,y,J,e:eig2(...J)})}
+  }
+  return out.sort((a,b)=>a.x-b.x||a.y-b.y);
+}
+/* ===== MATHS END ===== */
+
+const $=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a){if(n=="on")for(const v in a.on)e.addEventListener(v,a.on[v]);else if(n in e&&n!="list")e[n]=a[n];else e.setAttribute(n,a[n])}k.flat().forEach(c=>e.append(c));return e};
+const fmt=x=>!isFinite(x)?"undefined":Math.abs(x)<1e-12?"0":(Math.abs(x)>=1e5||Math.abs(x)<1e-3?x.toExponential(3):String(+x.toPrecision(5))).replace("-","−");
+const cfmt=l=>l.im===0?fmt(l.re):(Math.abs(l.re)<1e-12?"":fmt(l.re))+(l.im<0?" − ":Math.abs(l.re)<1e-12?"":" + ")+fmt(Math.abs(l.im))+"i";
+const COL={field:"#8fa2b1",ink:"#16243b",stable:"#0b6e72",sol:"#b3205e",a:"#0b6e72",b:"#a86500",c:"#3f55a5",grid:"#e4eaee"};
+const SYM={alpha:"α",beta:"β",gamma:"γ",delta:"δ",epsilon:"ε",kappa:"κ",lambda:"λ",mu:"μ",omega:"ω",sigma:"σ",theta:"θ",rho:"ρ",tau:"τ",phi:"φ"};
+const LINES=[COL.sol,COL.stable,COL.b,COL.c];
+const nums=s=>String(s||"").split(",").map(Number);
+
+class Plot{
+  constructor(ratio,label){this.ratio=ratio;this.c=$("canvas",{"aria-label":label,role:"img"});this.g=this.c.getContext("2d")}
+  begin(W,strip=0){const w=this.c.clientWidth||320,h=Math.round(Math.min(w*this.ratio,560)),d=window.devicePixelRatio||1;
+    if(this.c.width!=Math.round(w*d)||this.c.height!=Math.round(h*d)){this.c.width=Math.round(w*d);this.c.height=Math.round(h*d);this.c.style.height=h+"px"}
+    this.g.setTransform(d,0,0,d,0,0);this.g.clearRect(0,0,w,h);this.W=W;this.w=w;this.h=h;this.L=40;this.B=26;this.R=strip+14;this.T=8;this.pw=w-this.L-this.R;this.ph=h-this.B-this.T}
+  X(x){return this.L+(x-this.W[0])/(this.W[1]-this.W[0])*this.pw}
+  Y(y){return this.T+(this.W[3]-y)/(this.W[3]-this.W[2])*this.ph}
+  at(ev){const r=this.c.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;if(px<this.L||px>this.L+this.pw||py<this.T||py>this.T+this.ph)return null;return [this.W[0]+(px-this.L)/this.pw*(this.W[1]-this.W[0]),this.W[3]-(py-this.T)/this.ph*(this.W[3]-this.W[2])]}
+  ticks(a,b,n){const s=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(s))),m=[1,2,5,10].find(k=>k*p>=s)*p,o=[];for(let k=Math.ceil(a/m-1e-9);k*m<=b+1e-9*(b-a);k++)o.push(+(k*m).toPrecision(12));return o}
+  axes(xl,yl){const g=this.g;g.font="12px 'Segoe UI',Roboto,Arial,sans-serif";g.lineWidth=1;
+    for(const x of this.ticks(this.W[0],this.W[1],Math.max(3,this.pw/70))){g.strokeStyle=x===0?"#9fb0bd":COL.grid;g.beginPath();g.moveTo(this.X(x),this.T);g.lineTo(this.X(x),this.T+this.ph);g.stroke();g.fillStyle="#52637a";g.textAlign="center";g.fillText(fmt(x),this.X(x),this.h-9)}
+    for(const y of this.ticks(this.W[2],this.W[3],Math.max(3,this.ph/50))){g.strokeStyle=y===0?"#9fb0bd":COL.grid;g.beginPath();g.moveTo(this.L,this.Y(y));g.lineTo(this.L+this.pw,this.Y(y));g.stroke();g.fillStyle="#52637a";g.textAlign="right";g.fillText(fmt(y),this.L-5,this.Y(y)+4)}
+    g.fillStyle=COL.ink;g.font="italic 15px Cambria,Georgia,serif";g.textAlign="right";g.fillText(xl,this.L+this.pw-3,this.T+this.ph-6);g.textAlign="left";g.fillText(yl,this.L+5,this.T+14)}
+  clip(f){const g=this.g;g.save();g.beginPath();g.rect(this.L,this.T,this.pw,this.ph);g.clip();f();g.restore()}
+  line(P,col,w=2,dash=[]){const g=this.g;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();let on=false;for(const [x,y] of P){const u=this.X(x),v=Math.max(-1e4,Math.min(1e4,this.Y(y)));if(!isFinite(u)||!isFinite(v)){on=false;continue}on?g.lineTo(u,v):g.moveTo(u,v);on=true}g.stroke();g.setLineDash([])}
+  dot(x,y,stable,r=5){const g=this.g;g.beginPath();g.arc(this.X(x),this.Y(y),r,0,7);g.fillStyle=stable?COL.stable:"#fff";g.fill();g.lineWidth=2.2;g.strokeStyle=stable?COL.stable:COL.sol;g.stroke()}
+  arrow(u,v,dx,dy,col){const g=this.g,m=Math.hypot(dx,dy);if(!m)return;dx/=m;dy/=m;g.fillStyle=col;g.beginPath();g.moveTo(u+7*dx,v+7*dy);g.lineTo(u-4*dx-4.5*dy,v-4*dy+4.5*dx);g.lineTo(u-4*dx+4.5*dy,v-4*dy-4.5*dx);g.fill()}
+}
+
+/* A small form kit shared by the tools */
+function Tool(st,vars,fields){
+  const T={st,box:$("div",{className:"tool"}),out:$("div",{className:"out","aria-live":"polite"}),ctl:$("div"),pbox:$("div"),par:{},fn:{},ok:false,draw(){}};
+  (st.par||"").split(",").filter(Boolean).forEach(s=>{const [n,r]=s.split("="),[v,a,b]=r.split(":").map(Number);T.par[n]={v,a:isNaN(a)?Math.min(0,2*v):a,b:isNaN(b)?Math.max(5,3*Math.abs(v)):b}});
+  const sliders=()=>{T.pbox.textContent="";T.names.forEach(n=>{const q=T.par[n]||(T.par[n]={v:1,a:-5,b:5});
+    const num=$("input",{type:"number",step:"any",value:q.v,"aria-label":n}),rng=$("input",{type:"range",min:q.a,max:q.b,step:(q.b-q.a)/400,value:q.v,"aria-label":n+" slider"});
+    const lo=$("input",{type:"number",className:"lim",step:"any",value:q.a,"aria-label":"smallest "+n}),hi=$("input",{type:"number",className:"lim",step:"any",value:q.b,"aria-label":"largest "+n});
+    num.oninput=()=>{if(num.value===""||isNaN(+num.value))return;q.v=+num.value;rng.value=q.v;T.update()};rng.oninput=()=>{q.v=+(+rng.value).toPrecision(4);num.value=q.v;T.update()};
+    lo.onchange=hi.onchange=()=>{q.a=+lo.value;q.b=+hi.value;rng.min=q.a;rng.max=q.b;rng.step=(q.b-q.a)/400;rng.value=q.v;T.update()};
+    T.pbox.append($("div",{className:"par"},$("b",{},SYM[n]||n),num,lo,rng,hi))})};
+  T.read=()=>{const names=new Set();T.err="";T.fn={};for(const f of fields){const el=T["in_"+f.k];if(!el||el.parentNode.hidden)continue;try{const p=parse(el.value);T.fn[f.k]=p;p.names.forEach(n=>names.add(n));el.classList.remove("bad")}catch(e){T.err=T.err||f.l+" "+e.message;el.classList.add("bad")}}
+    T.used=names;T.names=[...names].filter(n=>!vars.includes(n)).sort();T.ok=!T.err;sliders();T.update()};
+  T.env=()=>{const v={};for(const n in T.par)v[n]=T.par[n].v;return v};
+  T.update=()=>{if(!T.ok){T.out.replaceChildren($("p",{className:"err"},T.err));return}T.draw()};
+  const eqs=$("div");fields.forEach(f=>{const id="i_"+f.k+Math.random().toString(36).slice(2),i=$("input",{id,value:st[f.k]||"",autocomplete:"off",spellcheck:false,autocapitalize:"off",on:{input:()=>T.read()}});T["in_"+f.k]=i;eqs.append($("div",{className:"eq"},$("label",{htmlFor:id},f.l),i))});
+  T.win=(labels,W)=>{const el=labels.map((l,i)=>$("input",{type:"number",step:"any",className:"num",value:W[i],"aria-label":l,on:{input:()=>{const v=el.map(e=>+e.value);if(v[1]>v[0]&&(v.length<4||v[3]>v[2])){v.forEach((x,k)=>W[k]=x);T.update()}}}}));
+    const zoom=k=>{for(let i=0;i<W.length;i+=2){const c=(W[i]+W[i+1])/2,h=(W[i+1]-W[i])/2*k;W[i]=+(c-h).toPrecision(4);W[i+1]=+(c+h).toPrecision(4)}el.forEach((e,i)=>e.value=W[i]);T.update()};
+    const r=$("div",{className:"row"});labels.forEach((l,i)=>r.append($("label",{},l,el[i])));
+    return $("details",{},$("summary",{},"Window"),r,$("div",{className:"row"},$("button",{onclick:()=>zoom(.6)},"Zoom in"),$("button",{onclick:()=>zoom(1/.6)},"Zoom out")))};
+  T.eqs=eqs;return T;
+}
+const p=(...k)=>$("p",{},...k), endText={blowup:t=>"grows without bound near t = "+fmt(t),stuck:t=>"the solver stops at t = "+fmt(t)+": the equation becomes singular there",undefined:()=>"the equation is undefined at this starting point",slow:t=>"stopped at t = "+fmt(t)+" (too many steps)"};
+
+const TOOLS={
+slope:{title:"Slope field",make(st){
+  const T=Tool(st,["t","y"],[{k:"f",l:"y′ ="}]),P=new Plot(.72,"Slope field with solution curves"),W=nums(st.win);
+  let ics=st.ic?[nums(st.ic)]:[];
+  const a=$("input",{type:"number",step:"any",className:"num",value:0,"aria-label":"starting t"}),b=$("input",{type:"number",step:"any",className:"num",value:1,"aria-label":"starting y"}),q=$("input",{type:"number",step:"any",className:"num",placeholder:"t","aria-label":"time to evaluate",on:{input:()=>T.update()}});
+  T.ctl.append(T.eqs,T.pbox,$("div",{className:"row"},$("label",{},"y(",a,") =",b),$("button",{onclick:()=>{ics.push([+a.value,+b.value]);T.update()}},"Draw"),$("button",{onclick:()=>{ics=[];T.update()}},"Clear")),$("div",{className:"row"},$("label",{},"Value of the last solution at t =",q)),T.win(["t from","to","y from","to"],W));
+  P.c.addEventListener("click",ev=>{const z=P.at(ev);if(z&&T.ok){ics.push(z.map(v=>+v.toPrecision(3)));T.update()}});
+  T.draw=()=>{const v=T.env(),F=T.fn.f.f,f=(t,y)=>{v.t=t;v.y=y;return F(v)},auto=!T.used.has("t");P.begin(W,auto?46:0);P.axes("t","y");const g=P.g;
+    P.clip(()=>{g.strokeStyle=COL.field;g.lineWidth=1.3;const s=22;g.beginPath();for(let u=P.L+s/2;u<P.L+P.pw;u+=s)for(let w=P.T+s/2;w<P.T+P.ph;w+=s){const t=W[0]+(u-P.L)/P.pw*(W[1]-W[0]),y=W[3]-(w-P.T)/P.ph*(W[3]-W[2]),m=f(t,y);if(!isFinite(m))continue;let dx=P.pw/(W[1]-W[0]),dy=-m*P.ph/(W[3]-W[2]);const r=Math.hypot(dx,dy);dx*=7/r;dy*=7/r;g.moveTo(u-dx,w-dy);g.lineTo(u+dx,w+dy)}g.stroke()});
+    const say=[];let last;
+    P.clip(()=>ics.forEach(([t0,y0],i)=>{const h=(W[1]-W[0])/400,rhs=(t,Y)=>[f(t,Y[0])],S=[];
+      if(t0<W[1]){const s=solve(rhs,t0,[y0],W[1],{hmax:h});P.line(s.ts.map((t,k)=>[t,s.Ys[k][0]]),COL.sol,2.4);S.push(s)}
+      if(t0>W[0]){const s=solve(rhs,t0,[y0],W[0],{hmax:h});P.line(s.ts.map((t,k)=>[t,s.Ys[k][0]]),COL.sol,2.4);if(s.end!="blowup")S.push(s)}
+      P.dot(t0,y0,false,3.5);const n=S.find(s=>s.end!="done");say.push(p("y("+fmt(t0)+") = "+fmt(y0)+(n?": "+endText[n.end](n.t):"")));last=[t0,y0,rhs]}));
+    if(auto){const E=zeros(y=>f(0,y),W[2],W[3]),x=P.w-24;g.strokeStyle=COL.ink;g.lineWidth=1.3;g.beginPath();g.moveTo(x,P.T);g.lineTo(x,P.T+P.ph);g.stroke();
+      const cut=[W[2],...E.map(e=>e.x),W[3]];for(let i=0;i<cut.length-1;i++){const m=(cut[i]+cut[i+1])/2,s=f(0,m);if((cut[i+1]-cut[i])*P.ph/(W[3]-W[2])>16&&isFinite(s)&&s)P.arrow(x,P.Y(m),0,-Math.sign(s),COL.ink)}
+      E.forEach(e=>{const y=P.Y(e.x);g.beginPath();g.arc(x,y,5.5,0,7);g.fillStyle=e.type=="stable"?COL.stable:"#fff";g.fill();g.lineWidth=2.2;g.strokeStyle=e.type=="stable"?COL.stable:COL.sol;g.stroke()});
+      say.unshift(p("Equilibria in this window: "+(E.length?E.map(e=>"y = "+fmt(e.x)+" ("+e.type+")").join(", "):"none")))}
+    if(last&&q.value!==""){const s=solve(last[2],last[0],[last[1]],+q.value);say.push(p("y("+fmt(+q.value)+") ≈ "+(s.end=="done"?fmt(s.Ys.at(-1)[0]):"not reached, "+endText[s.end](s.t))))}
+    if(!ics.length)say.push(p("Tap the picture to start a solution there."));
+    T.out.replaceChildren(...say)};
+  T.box.append($("div",{className:"plot"},P.c),T.ctl,T.out);return T}},
+
+bifurcation:{title:"Bifurcation",make(st){
+  const T=Tool(st,["y"],[{k:"f",l:"y′ ="}]),P=new Plot(.72,"Equilibria against a parameter"),W=nums(st.win),sel=$("select",{"aria-label":"parameter on the horizontal axis",on:{change:()=>{cur=sel.value;T.update()}}});let cur=st.p;
+  T.ctl.append(T.eqs,T.pbox,$("div",{className:"row"},$("label",{},"Horizontal axis",sel)),T.win(["y from","to"],W));
+  T.draw=()=>{if(T.used.has("t")){T.out.replaceChildren($("p",{className:"err"},"This picture needs an equation without t."));return}
+    if(!T.names.length){T.out.replaceChildren(p("Put a parameter in the equation, for example h."));return}
+    if(!T.names.includes(cur))cur=T.names[0];sel.replaceChildren(...T.names.map(n=>$("option",{value:n,selected:n==cur},n)));
+    const q=T.par[cur],v=T.env(),F=T.fn.f.f;if(!(q.b>q.a)){T.out.replaceChildren($("p",{className:"err"},"The largest "+cur+" must exceed the smallest."));return}
+    P.begin([q.a,q.b,W[0],W[1]]);P.axes(cur,"y");const g=P.g,N=Math.min(360,Math.round(P.pw));
+    P.clip(()=>{for(let i=0;i<=N;i++){const r=q.a+(q.b-q.a)*(i+.003)/N;v[cur]=r;zeros(y=>{v.y=y;return F(v)},W[0],W[1],400).forEach(e=>{g.fillStyle=e.type=="stable"?COL.stable:COL.sol;if(e.type=="stable"||i%6<3)g.fillRect(P.X(r)-1.3,P.Y(e.x)-1.5,3,3)})}
+      P.line([[q.v,W[0]],[q.v,W[1]]],COL.ink,1,[4,4])});
+    v[cur]=q.v;const E=zeros(y=>{v.y=y;return F(v)},W[0],W[1]);E.forEach(e=>P.dot(q.v,e.x,e.type=="stable"));
+    T.out.replaceChildren(p("At "+cur+" = "+fmt(q.v)+": "+(E.length?E.map(e=>"y = "+fmt(e.x)+" ("+e.type+")").join(", "):"no equilibria in this window")),p($("span",{className:"dot s"}),"stable (solid)  ",$("span",{className:"dot"}),"unstable (dashed)"))};
+  T.box.append($("div",{className:"plot"},P.c),T.ctl,T.out);return T}},
+
+phase:{title:"Phase plane",make(st){
+  const T=Tool(st,["t","x","y"],[{k:"f",l:"x′ ="},{k:"g",l:"y′ ="}]),P=new Plot(.86,"Phase plane with trajectories"),W=nums(st.win);let ics=st.ic?[nums(st.ic)]:[],nul=true;
+  const a=$("input",{type:"number",step:"any",className:"num",value:1,"aria-label":"starting x"}),b=$("input",{type:"number",step:"any",className:"num",value:0,"aria-label":"starting y"}),tm=$("input",{type:"number",step:"any",min:0,className:"num",value:st.T||20,on:{input:()=>T.update()}});
+  T.ctl.append(T.eqs,T.pbox,$("div",{className:"row"},$("label",{},"Start at x =",a),$("label",{},"y =",b),$("button",{onclick:()=>{ics.push([+a.value,+b.value]);T.update()}},"Draw"),$("button",{onclick:()=>{ics=[];T.update()}},"Clear")),$("div",{className:"row"},$("label",{},"Time each way",tm),$("label",{},$("input",{type:"checkbox",checked:true,on:{change:e=>{nul=e.target.checked;T.update()}}}),"Nullclines")),T.win(["x from","to","y from","to"],W));
+  P.c.addEventListener("click",ev=>{const z=P.at(ev);if(z&&T.ok){ics.push(z.map(v=>+v.toPrecision(3)));T.update()}});
+  T.draw=()=>{const v=T.env(),A=T.fn.f.f,B=T.fn.g.f,F=(x,y,t=0)=>{v.t=t;v.x=x;v.y=y;return [A(v),B(v)]},auto=!T.used.has("t");P.begin(W);P.axes("x","y");portrait(P,W,F,ics,+tm.value||10,nul&&auto);
+    const say=[];if(auto){const E=equilibria(F,W);E.forEach(e=>P.dot(e.x,e.y,/, stable/.test(e.e.type)));
+      if(E.length>12)say.push(p("More than 12 equilibria in this window. Zoom in."));else E.forEach(e=>say.push(p($("b",{},"("+fmt(e.x)+", "+fmt(e.y)+") "),e.e.type+(e.e.type=="centre"?" in the linearisation; the nonlinear terms decide":"")+". Eigenvalues "+cfmt(e.e.l1)+", "+cfmt(e.e.l2))));if(!E.length)say.push(p("No equilibria found in this window."))}
+    else say.push(p("The equations contain t, so the arrows are drawn at t = 0 and trajectories start at t = 0."));
+    if(nul&&auto)say.push(p("Nullclines: x′ = 0 dashed brown, y′ = 0 dashed blue."));if(!ics.length)say.push(p("Tap the picture to start a trajectory there."));T.out.replaceChildren(...say)};
+  T.box.append($("div",{className:"plot"},P.c),T.ctl,T.out);return T}},
+
+graphs:{title:"Solution graphs",make(st){
+  const V=["x","y","z","w"],k=["f","g","h","k"],vars=["t"],T=Tool(st,vars,V.map((n,i)=>({k:k[i],l:n+"′ ="}))),P=new Plot(.66,"Graphs of the solution");
+  let n=k.filter(c=>st[c]).length||1,shift=st.shift||"";const ic=nums(st.ic||"1");
+  const ics=V.map((_,i)=>$("input",{type:"number",step:"any",className:"num",value:ic[i]||0,on:{input:()=>T.update()}})),icl=V.map((s,i)=>$("label",{},s+"(0) =",ics[i]));
+  const cnt=$("select",{on:{change:()=>{n=+cnt.value;show();T.read()}}},[1,2,3,4].map(i=>$("option",{value:i,selected:i==n},String(i)))),end=$("input",{type:"number",step:"any",className:"num",value:st.T||20,on:{input:()=>T.update()}}),view=$("select",{on:{change:()=>T.update()}}),sh=$("input",{type:"number",step:"any",className:"num",value:shift,placeholder:"0",on:{input:()=>T.update()}}),q=$("input",{type:"number",step:"any",className:"num",placeholder:"t",on:{input:()=>T.update()}});
+  const show=()=>{vars.splice(1,9,...V.slice(0,n)); /* w is free to be a parameter unless four equations are in use */
+    V.forEach((s,i)=>{T["in_"+k[i]].parentNode.hidden=i>=n;T["in_"+k[i]].parentNode.style.display=i<n?"":"none";icl[i].style.display=i<n?"":"none"});const opt=[["t","all against t"]];for(let i=0;i<n;i++)opt.push(["t"+i,V[i]+" against t"]);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)opt.push([i+","+j,V[j]+" against "+V[i]]);const old=view.value||st.view;view.replaceChildren(...opt.map(o=>$("option",{value:o[0],selected:o[0]==old},o[1])))};
+  T.ctl.append($("div",{className:"row"},$("label",{},"Number of equations",cnt)),T.eqs,T.pbox,$("div",{className:"row"},icl),$("div",{className:"row"},$("label",{},"Up to t =",end),$("label",{},"Show",view)),$("div",{className:"row"},$("label",{},"Second start: shift x(0) by",sh)),$("div",{className:"row"},$("label",{},"Values at t =",q)));show();
+  T.draw=()=>{const v=T.env(),fs=k.slice(0,n).map(c=>T.fn[c].f),rhs=(t,Y)=>{v.t=t;for(let i=0;i<n;i++)v[V[i]]=Y[i];return fs.map(f=>f(v))},t1=+end.value,Y0=ics.slice(0,n).map(e=>+e.value);if(!(t1>0)){T.out.replaceChildren($("p",{className:"err"},"The end time must be positive."));return}
+    const S=[solve(rhs,0,Y0,t1,{hmax:t1/1200})];if(+sh.value)S.push(solve(rhs,0,Y0.map((y,i)=>i?y:y+ +sh.value),t1,{hmax:t1/1200}));
+    const vw=view.value,pair=vw.includes(",")?vw.split(",").map(Number):null,idx=pair||(vw=="t"?[...Array(n).keys()]:[+vw.slice(1)]);
+    const lim=i=>{let a=1/0,b=-1/0;S.forEach(s=>{const cut=s.end=="blowup"?Math.floor(s.Ys.length*.9):s.Ys.length;for(let j=0;j<cut;j++){const y=s.Ys[j][i];if(y<a)a=y;if(y>b)b=y}});const m=(b-a)*.06||1;return [a-m,b+m]};
+    let W;if(pair)W=[...lim(pair[0]),...lim(pair[1])];else{const L=idx.map(lim);W=[0,t1,Math.min(...L.map(l=>l[0])),Math.max(...L.map(l=>l[1]))]}
+    P.begin(W);P.axes(pair?V[pair[0]]:"t",pair?V[pair[1]]:idx.map(i=>V[i]).join(", "));
+    P.clip(()=>S.forEach((s,m)=>{if(pair)P.line(s.Ys.map(Y=>[Y[pair[0]],Y[pair[1]]]),m?COL.stable:COL.sol,m?1.2:1.6);else idx.forEach(i=>P.line(s.ts.map((t,j)=>[t,s.Ys[j][i]]),LINES[i],m?1.4:2.2,m?[5,4]:[]))}));
+    const say=[];if(!pair&&idx.length>1){const r=p();idx.forEach(i=>{const s=$("span",{},V[i]+"  ");s.style.cssText="color:"+LINES[i]+";font-weight:700;margin-right:.8em";r.append(s)});say.push(r)}
+    if(S[0].end!="done")say.push(p("The solution "+endText[S[0].end](S[0].t)+"."));
+    if(q.value!==""&&+q.value>0){S.forEach((_,m)=>{const s=solve(rhs,0,Y0.map((y,i)=>i||!m?y:y+ +sh.value),+q.value);say.push(p((m?"Second start: ":"")+"at t = "+fmt(+q.value)+": "+(s.end=="done"?V.slice(0,n).map((c,i)=>c+" ≈ "+fmt(s.Ys.at(-1)[i])).join(", "):endText[s.end](s.t))))})}
+    if(S.length>1)say.push(p("Second start: "+(pair?"green":"dashed")+"."));if(!say.length)say.push(p("For a second-order equation, set x′ = y and put x″ in the line for y′."));T.out.replaceChildren(...say)};
+  T.box.append($("div",{className:"plot"},P.c),T.ctl,T.out);return T}},
+
+matrix:{title:"2-by-2 matrix",make(st){
+  const T={st,box:$("div",{className:"tool"}),out:$("div",{className:"out","aria-live":"polite"})},P=new Plot(.86,"Phase portrait of the linear system"),m=nums(st.m),el=m.map((x,i)=>$("input",{type:"number",step:"any",className:"num",value:x,"aria-label":["row 1, column 1","row 1, column 2","row 2, column 1","row 2, column 2"][i],on:{input:()=>T.update()}})),tt=$("input",{type:"number",step:"any",className:"num",value:1,on:{input:()=>T.update()}});
+  T.read=()=>T.update();T.update=()=>{const M=el.map(e=>+e.value),[a,b,c,d]=M,e=eig2(a,b,c,d),W=[-4,4,-3.4,3.4];P.begin(W);P.axes("x","y");const F=(x,y)=>[a*x+b*y,c*x+d*y],ics=[];for(let i=0;i<10;i++)ics.push([2.1*Math.cos(i*Math.PI/5+.2),1.9*Math.sin(i*Math.PI/5+.2)]);
+    const sc=Math.max(...M.map(Math.abs));if(sc)portrait(P,W,F,ics,Math.min(40,12/sc),false,1.5);P.clip(()=>{if(e.kind!="complex"&&sc)e.vs.forEach(v=>P.line([[-9*v[0],-9*v[1]],[9*v[0],9*v[1]]],COL.stable,1.4,[6,5]))});P.dot(0,0,/, stable/.test(e.type));
+    const t=+tt.value,X=expm2(a,b,c,d,t),say=[p($("b",{},e.type)),p("Trace "+fmt(e.tr)+", determinant "+fmt(e.det)+", (trace)² − 4 det = "+fmt(e.disc)),p("Eigenvalues "+cfmt(e.l1)+", "+cfmt(e.l2))];
+    if(e.kind!="complex")e.vs.forEach((v,i)=>say.push(p("Eigenvector for "+fmt(i?e.l2.re:e.l1.re)+": ⟨"+v.map(fmt).join(", ")+"⟩")));if(e.kind=="repeated"&&e.vs.length==1)say.push(p("Only one independent eigenvector."));
+    say.push(p("e^(At) at t = "+fmt(t)+":"),$("table",{},$("tbody",{},$("tr",{},$("td",{},fmt(X[0])),$("td",{},fmt(X[1]))),$("tr",{},$("td",{},fmt(X[2])),$("td",{},fmt(X[3]))))));T.out.replaceChildren(...say)};
+  T.box.append($("div",{className:"plot"},P.c),$("div",{},p("The system is x′ = a x + b y, y′ = c x + d y."),$("div",{className:"row"},$("label",{},"a",el[0]),$("label",{},"b",el[1])),$("div",{className:"row"},$("label",{},"c",el[2]),$("label",{},"d",el[3])),$("div",{className:"row"},$("label",{},"Time t for e^(At)",tt))),T.out);return T}}
+};
+function portrait(P,W,F,ics,T,nul,wd=2.2){const g=P.g;
+  P.clip(()=>{const s=26;g.strokeStyle=COL.field;g.lineWidth=1.2;for(let u=P.L+s/2;u<P.L+P.pw;u+=s)for(let w=P.T+s/2;w<P.T+P.ph;w+=s){const x=W[0]+(u-P.L)/P.pw*(W[1]-W[0]),y=W[3]-(w-P.T)/P.ph*(W[3]-W[2]),z=F(x,y);let dx=z[0]*P.pw/(W[1]-W[0]),dy=-z[1]*P.ph/(W[3]-W[2]);const r=Math.hypot(dx,dy);if(!isFinite(r)||r<1e-12)continue;dx*=8/r;dy*=8/r;g.beginPath();g.moveTo(u-dx,w-dy);g.lineTo(u+dx,w+dy);g.stroke();g.fillStyle=COL.field;g.beginPath();g.moveTo(u+dx,w+dy);g.lineTo(u+.35*dx-.35*dy,w+.35*dy+.35*dx);g.lineTo(u+.35*dx+.35*dy,w+.35*dy-.35*dx);g.fill()}
+    if(nul)[0,1].forEach(i=>contour(P,W,(x,y)=>F(x,y)[i],i?COL.c:COL.b));
+    const X=Math.max(...W.map(Math.abs))*30;
+    ics.forEach(([x,y])=>{for(const d of [1,-1]){const s=solve((t,Y)=>F(Y[0],Y[1],t),0,[x,y],d*T,{hmax:T/900,big:X,max:20000});P.line(s.Ys,COL.sol,wd);
+      if(d==1){const n=s.Ys.length;let i=1,L=0;while(i<n-1&&L<34){L+=Math.hypot(P.X(s.Ys[i][0])-P.X(s.Ys[i-1][0]),P.Y(s.Ys[i][1])-P.Y(s.Ys[i-1][1]));i++}if(L>12){const A=s.Ys[i-1],B=s.Ys[Math.max(0,i-3)];P.arrow(P.X(A[0]),P.Y(A[1]),P.X(A[0])-P.X(B[0]),P.Y(A[1])-P.Y(B[1]),COL.sol)}}}
+      if(wd>2)P.dot(x,y,false,3.5)})})}
+function contour(P,W,f,col){const N=110,g=P.g,dx=(W[1]-W[0])/N,dy=(W[3]-W[2])/N,V=[];for(let i=0;i<=N;i++){V.push([]);for(let j=0;j<=N;j++)V[i].push(f(W[0]+(i+.0007)*dx,W[2]+(j+.0011)*dy))}
+  g.strokeStyle=col;g.lineWidth=1.7;g.setLineDash([]);g.beginPath();const pt=(i,j,k,l)=>{const s=V[i][j]/(V[i][j]-V[k][l]);return [P.X(W[0]+(i+s*(k-i))*dx),P.Y(W[2]+(j+s*(l-j))*dy)]};
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){if((i+j)%3==2)continue;const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],q=[];for(let k=0;k<4;k++){const A=c[k],B=c[(k+1)%4],a=V[A[0]][A[1]],b=V[B[0]][B[1]];if(isFinite(a)&&isFinite(b)&&a*b<0&&Math.abs(a-b)<1e4)q.push(pt(...A,...B))}for(let k=0;k+1<q.length;k+=2){g.moveTo(...q[k]);g.lineTo(...q[k+1])}}g.stroke()}
+
+/* Start. A page can open a tool with its own equation: base.html#tool=slope&f=y^2&embed=1 */
+const hash=new URLSearchParams(location.hash.slice(1).replace(/\+/g,"%2B")),made={};let current;
+if(hash.get("embed"))document.body.classList.add("embed");
+document.getElementById("ttl").textContent=CONFIG.name;document.getElementById("sub").textContent=CONFIG.owner+". Version "+CONFIG.version+".";
+const nav=document.querySelector("nav"),main=document.getElementById("main");
+function open(id){if(!made[id]){const st={...CONFIG.presets[id]};if(hash.get("tool")==id){if(hash.has("f"))for(const k of ["g","h","k","par","ic"])delete st[k];for(const [k,v] of hash)st[k]=v}made[id]=TOOLS[id].make(st)}
+  current=made[id];main.replaceChildren(current.box);[...nav.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.id==id));current.read()}
+CONFIG.tools.forEach(id=>{const b=$("button",{role:"tab",onclick:()=>open(id)},TOOLS[id].title);b.dataset.id=id;nav.append(b)});
+open(CONFIG.tools.includes(hash.get("tool"))?hash.get("tool"):CONFIG.tools[0]);
+/* Tell the page around an embedded calculator how tall it needs to be. */
+if(hash.get("embed")&&window.parent!==window)new ResizeObserver(()=>parent.postMessage({deCalcHeight:document.documentElement.offsetHeight},"*")).observe(document.documentElement);
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>current.update(),80)});
+</script>
+</body>
+</html>

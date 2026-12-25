@@ -1,0 +1,70 @@
+---
+title: "3. When equilibria change"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. **One of three ideas to master.**
+:::
+
+::: {.phenomenon}
+A fishery is harvested a little more each year and looks healthy. One year, a small increase makes it collapse, and undoing that increase does not bring it back. Nothing dramatic happened to the harvest. An equilibrium disappeared.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Follow the equilibria of $y' = f(y; r)$ as the parameter $r$ changes, and draw the bifurcation diagram.
+- Find a bifurcation point by solving two equations together.
+- Recognise the three basic pictures: fold, transcritical and pitchfork.
+- Explain a tipping point and hysteresis in words.
+:::
+
+## Where a bifurcation can happen
+
+::: {.formula}
+\[
+f(y; r) = 0 \quad\text{and}\quad \frac{\partial f}{\partial y}(y; r) = 0 .
+\]
+The first says "equilibrium". The second says that its stability is about to change.
+:::
+
+## The three basic pictures
+
+| Name | Model | Equilibria | What happens as $r$ increases |
+|---|---|---|---|
+| Fold (saddle-node) | $y' = r - y^2$ | $\pm\sqrt{r}$ for $r \ge 0$ | Two equilibria appear from nothing |
+| Transcritical | $y' = ry - y^2$ | $0$ and $r$ | Two equilibria meet and exchange stability |
+| Pitchfork | $y' = ry - y^3$ | $0$, and $\pm\sqrt{r}$ for $r > 0$ | One stable state splits into two |
+
+::: {.example}
+**Example: harvesting.** In scaled form, $u' = u(1 - u) - h$. The equilibria are
+\[
+u = \frac{1 \pm \sqrt{1 - 4h}}{2}.
+\]
+The larger one is stable. The two meet at $h = \tfrac14$ and then vanish. In the original units the largest sustainable harvest is $H = \tfrac14 rK$.
+:::
+
+{{< calc tool="bifurcation" f="y(1-y) - h" p="h" par="h=0.1:-0.1:0.4" win="-0.5,1.5" title="Equilibria of the harvested population" >}}
+
+## Tipping and hysteresis
+
+::: {.formula}
+\[
+y' = h + y - y^3 \quad\text{has folds at}\quad y = \pm\frac{1}{\sqrt3},\quad h = \mp\frac{2}{3\sqrt3} \approx \mp 0.385 .
+\]
+Between the folds there are two stable states. Which one you see depends on the history.
+:::
+
+{{< calc tool="bifurcation" f="h + y - y^3" p="h" par="h=0:-1:1" win="-2,2" title="Hysteresis" >}}
+
+Set $h = 0$ and imagine sitting on the lower branch. How far must $h$ rise before you jump up? How far must it fall before you jump back?
+
+## Read further
+
+- Diffy Qs: [autonomous equations](https://www.jirka.org/diffyqs/html/auteq_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 17 and 18
+- Towards graduate study: normal forms, and Hopf bifurcation, where an equilibrium gives birth to an oscillation
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

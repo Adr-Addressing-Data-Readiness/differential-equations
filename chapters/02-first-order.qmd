@@ -1,0 +1,167 @@
+---
+title: "2. First-order equations"
+---
+
+::: {.status}
+Drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+::: {.phenomenon}
+Some quantities settle down, some switch between two fates, and some reach infinity in a finite time. A single equation $y' = f(t, y)$ can do all three. A few kinds can be solved by hand; all of them can be read.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Recognise separable, linear and exact equations, and solve simple ones by hand.
+- Use a substitution when it turns a new equation into an old one.
+- Find every equilibrium of $y' = f(y)$ and decide its stability from a phase line.
+- Say when a solution must exist, when it is the only one, and how it can blow up.
+- Tell a singularity you can see in the equation from one that depends on the starting value.
+:::
+
+## Separable equations
+
+::: {.formula}
+\[
+y' = g(t)\,k(y) \quad\Longrightarrow\quad \int \frac{dy}{k(y)} = \int g(t)\,dt .
+\]
+Dividing by $k(y)$ loses the constant solutions where $k(y) = 0$. Write those down first.
+:::
+
+::: {.example}
+**Example: $y' = -2ty$, $y(0) = 3$.**
+\[
+\int \frac{dy}{y} = \int -2t\,dt \;\Rightarrow\; \ln|y| = -t^2 + C \;\Rightarrow\; y = 3e^{-t^2}.
+\]
+The lost constant solution is $y = 0$.
+:::
+
+## Linear equations
+
+::: {.formula}
+\[
+y' + p(t)\,y = q(t), \qquad \mu(t) = e^{\int p\,dt}, \qquad (\mu y)' = \mu q .
+\]
+Multiply by $\mu$, integrate both sides, then divide by $\mu$.
+:::
+
+::: {.example}
+**Example: the salt tank from Chapter 1.** For $S' + 0.03\,S = 0.6$ and $S(0) = 0$, take $\mu = e^{0.03t}$:
+\[
+\left(e^{0.03t}S\right)' = 0.6\,e^{0.03t} \;\Rightarrow\; S = 20\left(1 - e^{-0.03t}\right).
+\]
+After 30 minutes, $S \approx 11.9$ kg.
+:::
+
+The answer has two parts, and this split will return in every linear problem: the steady state 20, and a transient that dies away whatever the start.
+
+## Substitution
+
+::: {.formula}
+**Only $y/t$ appears:** put $v = y/t$. Then $y' = F(y/t)$ becomes $t\,v' = F(v) - v$, which is separable.
+
+**Bernoulli:** $y' + p\,y = q\,y^n$. Put $v = y^{1-n}$. Then $v' + (1-n)p\,v = (1-n)q$, which is linear.
+:::
+
+::: {.example}
+**Example: the logistic equation $y' = y - y^2$.** Here $n = 2$, so $v = 1/y$ and $v' = -v + 1$. Then $v = 1 + Ce^{-t}$ and
+\[
+y = \frac{1}{1 + Ce^{-t}}, \qquad C = \frac{1}{y(0)} - 1 .
+\]
+A nonlinear equation was linear in the right variable.
+:::
+
+## Exact equations
+
+::: {.formula}
+\[
+M(x,y)\,dx + N(x,y)\,dy = 0 \quad\text{is exact when}\quad \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}
+\]
+on a region without holes. Then there is an $F$ with $\dfrac{\partial F}{\partial x} = M$ and $\dfrac{\partial F}{\partial y} = N$, and the solutions are the level curves $F(x, y) = C$.
+:::
+
+::: {.aside-note}
+**New to partial derivatives?** $\dfrac{\partial M}{\partial y}$ means: differentiate with respect to $y$ and treat $x$ as a constant.
+:::
+
+::: {.example}
+**Example: $(2xy + 1)\,dx + (x^2 + 2y)\,dy = 0$.**
+
+- Test: $\dfrac{\partial}{\partial y}(2xy + 1) = 2x$ and $\dfrac{\partial}{\partial x}(x^2 + 2y) = 2x$. They match.
+- Integrate $M$ in $x$: $F = x^2y + x + \varphi(y)$.
+- Match $N$: $x^2 + \varphi'(y) = x^2 + 2y$, so $\varphi = y^2$.
+\[
+x^2y + x + y^2 = C .
+\]
+:::
+
+## Equilibria and the phase line
+
+::: {.formula}
+For $y' = f(y)$, an **equilibrium** $y^*$ satisfies $f(y^*) = 0$.
+
+- $f'(y^*) < 0$: **stable**. Nearby solutions return.
+- $f'(y^*) > 0$: **unstable**. Nearby solutions leave.
+- $f'(y^*) = 0$: undecided. Look at the sign of $f$ on each side.
+:::
+
+::: {.example}
+**Example: a population with a survival threshold.** For
+\[
+y' = y(1 - y)(y - a), \qquad 0 < a < 1,
+\]
+the equilibria are $0$, $a$ and $1$. The sign of $f$ makes $0$ and $1$ stable and $a$ unstable. A population that starts below $a$ dies out, and one that starts above $a$ recovers. The unstable equilibrium is never observed, yet it decides everything.
+:::
+
+{{< calc tool="slope" f="y(1-y)(y-a)" par="a=0.3:0:1" win="0,25,-0.2,1.3" ic="0,0.35" title="A population with a survival threshold" >}}
+
+## Existence, uniqueness and blow-up
+
+::: {.formula}
+For $y' = f(t, y)$, $y(t_0) = y_0$:
+
+- If $f$ is continuous near $(t_0, y_0)$, a solution **exists** for some time.
+- If $\dfrac{\partial f}{\partial y}$ is also continuous there, that solution is **unique**, so two solution curves cannot cross there.
+:::
+
+The theorem promises only *some* time. How much depends on the equation.
+
+::: {.example}
+**Example: blow-up.** For $y' = y^2$ and $y(0) = y_0 > 0$,
+\[
+y = \frac{y_0}{1 - y_0t},
+\]
+which becomes infinite at $t = 1/y_0$. Nothing in $y' = y^2$ warns you about that time, and a larger start blows up sooner. This is a **movable singularity**. In a linear equation such as $y' = y/t$, trouble can occur only where the equation itself is singular, here $t = 0$. That is a **fixed singularity**.
+:::
+
+::: {.example}
+**Example: uniqueness fails.** Both $y = 0$ and $y = t^3$ solve $y' = 3y^{2/3}$, $y(0) = 0$. The derivative $\dfrac{\partial f}{\partial y} = 2y^{-1/3}$ is not continuous at $y = 0$.
+:::
+
+Start several solutions of $y' = y^2$ below, and compare the blow-up times.
+
+{{< calc tool="slope" f="y^2" win="0,3,-2,6" ic="0,1" title="Blow-up in finite time" >}}
+
+## Check yourself
+
+::: {.callout-note collapse="true" title="Which methods solve y' = y − y²?"}
+It is separable and also Bernoulli. It is autonomous too, so a phase line tells you the long-term behaviour with no solving at all.
+:::
+
+::: {.callout-note collapse="true" title="Can a solution of y' = y(1 − y) that starts at y = 0.5 ever reach y = 1?"}
+No. The constant $y = 1$ is a solution, and by uniqueness two solutions cannot meet. It approaches 1 and never arrives.
+:::
+
+::: {.callout-note collapse="true" title="Where is y' = y² + 1, y(0) = 0 headed?"}
+$y = \tan t$, which blows up at $t = \pi/2$. There is no equilibrium to stop it.
+:::
+
+## Read further
+
+- Diffy Qs: [integrals](https://www.jirka.org/diffyqs/html/integralsols_section.html), [separable](https://www.jirka.org/diffyqs/html/separable_section.html), [linear](https://www.jirka.org/diffyqs/html/intfactor_section.html), [substitution](https://www.jirka.org/diffyqs/html/substitution_section.html), [autonomous](https://www.jirka.org/diffyqs/html/auteq_section.html), [exact](https://www.jirka.org/diffyqs/html/exact_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 2, 3 and 11
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

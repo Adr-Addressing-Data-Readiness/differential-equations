@@ -1,0 +1,49 @@
+name: Contribute to the textbook
+description: Send a model, a worked example, a calculator, a link or a correction.
+title: "[Contribution] "
+body:
+  - type: markdown
+    attributes:
+      value: "What you send here is public straight away, under your GitHub name. Leave out student numbers, marks and private details."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you sending?
+      options: [A model, A worked example, A calculator, A link, A correction]
+    validations: { required: true }
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: Which chapter does it belong to?
+      options:
+        - 1. Writing down a differential equation
+        - 2. First-order equations
+        - 3. When equilibria change
+        - 4. Oscillation
+        - 5. Linear systems
+        - 6. Nonlinear systems and chaos
+        - 7. The Laplace transform
+        - 8. Series and singular points
+        - 9. Small parameters
+        - 10. Fourier series and partial differential equations
+        - 11. Noise, memory and agents
+        - Not sure
+    validations: { required: true }
+  - type: textarea
+    id: work
+    attributes:
+      label: Your contribution
+      description: Write formulas in LaTeX, such as $y' = ry(1 - y/K)$, or drag in a photo of your handwriting. For a calculator, drag in the file as a .zip.
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources and help
+      description: Where did ideas, pictures or data come from? If you used an AI assistant, what did it do and what did you do?
+    validations: { required: true }
+  - type: input
+    id: credit
+    attributes:
+      label: How should the site name you?
+      description: Your real name or a pseudonym.
+    validations: { required: true }

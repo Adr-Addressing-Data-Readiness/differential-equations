@@ -1,0 +1,42 @@
+---
+title: "Contribute"
+---
+
+::: {.status}
+Draft page by Claude, 25 December 2026. The process is being tested, and Dr. Tse will confirm the details in class.
+:::
+
+## What you can send
+
+| Kind | What it needs |
+|---|---|
+| **A model** | A phenomenon you noticed, the equation you wrote for it, and why each term is there |
+| **A worked example** | The problem, the solution, and what it shows |
+| **A calculator** | The file, what you changed, and how you tested it |
+| **A link** | The address, and two lines on what it helped you understand |
+| **A correction** | The page, the mistake, and the fix |
+
+A short piece with one clear idea is better than a long one. Here is [a sample](../examples/sample-milk-in-coffee.qmd).
+
+## How to send it
+
+[Open the contribution form](https://github.com/Adr-Addressing-Data-Readiness/differential-equations/issues/new?template=contribution.yml){.btn .btn-primary}
+
+The form needs a free GitHub account, and **whatever you send there is public straight away, under your GitHub name**. A form that needs no account and is not public will be added here.
+
+If you know GitHub, you can also press **Edit this page** on any page and propose the change yourself.
+
+## What happens next
+
+1. **Submitted.** Your piece is in the queue.
+2. **Checked.** The mathematics has been checked, and it is on the site with that label.
+3. **Approved by Dr. Tse.** He has read it.
+
+Your piece keeps your own words. If something is wrong, you will be asked to fix it.
+
+## Your name and your sources
+
+- This is a public website. Choose how you want to be named: your real name, or a pseudonym.
+- Say where ideas, pictures and data came from.
+- If you used an AI assistant, say what it did and what you did.
+- Leave out student numbers, marks, and private details about anyone.

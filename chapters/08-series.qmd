@@ -1,0 +1,71 @@
+---
+title: "8. Series and singular points"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+::: {.phenomenon}
+A spring that stiffens as time passes, $y'' = -ty$, looks harmless, yet no formula built from the usual functions solves it. We can still write its solution as a power series, and the equation tells us in advance where that series must stop working.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Find a recurrence for the coefficients of a power-series solution, and the first few terms.
+- Predict a radius of convergence from the singular points, including complex ones.
+- Tell an ordinary point from a regular singular point and an irregular one.
+- Use the indicial equation to find how a solution behaves near a regular singular point.
+:::
+
+## Series at an ordinary point
+
+::: {.formula}
+For $y'' + p(t)y' + q(t)y = 0$, a point $t_0$ where $p$ and $q$ have power series is **ordinary**. Put
+\[
+y = \sum_{n=0}^\infty a_n(t - t_0)^n
+\]
+into the equation and match powers. The series converges at least up to the nearest singular point of $p$ or $q$ **in the complex plane**.
+:::
+
+::: {.example}
+**Example: $y'' = -ty$.** Matching powers of $t$ gives $a_2 = 0$ and
+\[
+a_{n+3} = -\frac{a_n}{(n+2)(n+3)} .
+\]
+Two starting values, $a_0 = y(0)$ and $a_1 = y'(0)$, give two solutions:
+\[
+y_1 = 1 - \frac{t^3}{6} + \frac{t^6}{180} - \cdots, \qquad y_2 = t - \frac{t^4}{12} + \frac{t^7}{504} - \cdots
+\]
+There are no singular points, so both series converge for every $t$.
+:::
+
+Below, $x$ is the solution $y_1$. It oscillates faster as the spring stiffens. How far can you follow it with three terms of the series?
+
+{{< calc tool="graphs" f="y" g="-t x" ic="1,0" T="12" view="t0" title="A spring that stiffens with time" >}}
+
+::: {.example}
+**Example: an invisible limit.** In $y'' + \dfrac{1}{1 + t^2}\,y = 0$ nothing goes wrong for real $t$. The singular points are $t = \pm i$, at distance 1 from 0, so a series about 0 is guaranteed only for $|t| < 1$.
+:::
+
+## Regular singular points
+
+::: {.formula}
+The point $t = 0$ is a **regular singular point** when $p$ or $q$ is singular there but $t\,p(t)$ and $t^2q(t)$ have power series. With their values $p_0$ and $q_0$ at $0$, solve the **indicial equation**
+\[
+r(r - 1) + p_0r + q_0 = 0 .
+\]
+The larger root (if the roots are real) gives a solution $y = t^r\displaystyle\sum_{n=0}^\infty a_nt^n$ with $a_0 \ne 0$, for $t > 0$. When the roots differ by an integer, the second solution may contain $\ln t$.
+:::
+
+Bessel's equation $t^2y'' + ty' + (t^2 - \nu^2)y = 0$ has $p_0 = 1$ and $q_0 = -\nu^2$, so $r = \pm\nu$. It describes the vibration of a round drum.
+
+## Read further
+
+- Diffy Qs: [power series](https://www.jirka.org/diffyqs/html/powerseries_section.html), [series solutions](https://www.jirka.org/diffyqs/html/seriessols_section.html), [Frobenius](https://www.jirka.org/diffyqs/html/frobenius_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapter 21, into the complex plane
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

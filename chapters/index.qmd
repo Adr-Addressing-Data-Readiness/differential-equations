@@ -1,0 +1,28 @@
+---
+title: "Chapters"
+toc: false
+---
+
+::: {.status}
+Drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+Every chapter opens with a phenomenon. Then come the objectives, the formulas you cannot avoid, and the smallest examples that show them at work.
+
+| Chapter | The question it answers | Courses |
+|---|---|---|
+| [1. Writing down a differential equation](01-writing-down.qmd) | How do I turn a phenomenon into an equation? | both |
+| [2. First-order equations](02-first-order.qmd) | Where does it settle, and can it blow up? | both |
+| [3. When equilibria change](03-bifurcation.qmd) | Why can a small change cause a collapse? | both |
+| [4. Oscillation](04-oscillation.qmd) | What sets the rhythm, and what is resonance? | both |
+| [5. Linear systems](05-linear-systems.qmd) | How do coupled parts move together? | both |
+| [6. Nonlinear systems and chaos](06-nonlinear-systems.qmd) | What can happen when no formula exists? | both |
+| [7. The Laplace transform](07-laplace.qmd) | How do I treat switches and blows? | both |
+| [8. Series and singular points](08-series.qmd) | What if the usual functions are not enough? | both |
+| [9. Small parameters](09-small-parameters.qmd) | When can a small number be ignored? | both |
+| [10. Fourier series and PDEs](10-fourier-pde.qmd) | What if every point has its own equation? | MATH 321 |
+| [11. Noise, memory and agents](11-noise-memory-agents.qmd) | What lies beyond this course? | extension |
+
+Three ideas here are rare in a first course, and we aim to master them: **bifurcation** (Chapter 3), **chaos** (Chapter 6) and **small parameters** (Chapter 9).
+
+[How these chapters line up with Diffy Qs](coverage.qmd)

@@ -1,0 +1,97 @@
+---
+title: "5. Linear systems"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+::: {.phenomenon}
+Two tanks exchange water, or two masses share a spring. Each part's rate of change depends on the other. In the right directions, which are the eigenvectors, the parts stop interfering with each other.
+\[
+\vec x\,' = A\vec x
+\]
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Rewrite a higher-order equation as a first-order system.
+- Solve $\vec x\,' = A\vec x$ from the eigenvalues and eigenvectors of $A$.
+- Name and sketch the phase portrait of a 2-by-2 system from its trace and determinant.
+- Say what $e^{At}$ means and use it to write down the solution.
+- Find the normal modes of coupled oscillators.
+:::
+
+## From one equation to a system
+
+::: {.formula}
+For $x'' + cx' + kx = 0$, let $y = x'$:
+\[
+\begin{bmatrix} x \\ y \end{bmatrix}' = \begin{bmatrix} 0 & 1 \\ -k & -c \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}.
+\]
+The characteristic equation and the eigenvalue equation are the same.
+:::
+
+## The eigenvalue method
+
+::: {.formula}
+If $A\vec v = \lambda\vec v$, then $\vec x = e^{\lambda t}\vec v$ is a solution.
+
+- **Independent eigenvectors:** $\vec x = C_1e^{\lambda_1t}\vec v_1 + C_2e^{\lambda_2t}\vec v_2$.
+- **Complex eigenvalues:** take the real and imaginary parts of $e^{\lambda t}\vec v$.
+- **Repeated, with one eigenvector:** use $e^{\lambda t}\vec v_1$ and $e^{\lambda t}(t\vec v_1 + \vec v_2)$, where $(A - \lambda I)\vec v_2 = \vec v_1$.
+:::
+
+::: {.example}
+**Example.** Let $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ and $\vec x(0) = \langle 3, 1\rangle$. The eigenvalues are $3$ with $\langle 1, 1\rangle$, and $-1$ with $\langle 1, -1\rangle$. Since $\langle 3, 1\rangle = 2\langle 1, 1\rangle + 1\langle 1, -1\rangle$,
+\[
+\vec x(t) = 2e^{3t}\langle 1, 1\rangle + e^{-t}\langle 1, -1\rangle .
+\]
+Almost every solution ends up along $\langle 1, 1\rangle$.
+:::
+
+{{< calc tool="matrix" m="1,2,2,1" title="Phase portrait of a 2-by-2 system" >}}
+
+## Reading the portrait
+
+::: {.formula}
+With $\operatorname{tr} = a + d$ and $\det = ad - bc$:
+
+| Condition | Portrait |
+|---|---|
+| $\det < 0$ | saddle |
+| $\det > 0$, $\operatorname{tr}^2 > 4\det$ | node |
+| $\det > 0$, $\operatorname{tr}^2 < 4\det$, $\operatorname{tr} \ne 0$ | spiral |
+| $\det > 0$, $\operatorname{tr} = 0$ | centre |
+
+A node or a spiral is stable when $\operatorname{tr} < 0$ and unstable when $\operatorname{tr} > 0$.
+:::
+
+## The matrix exponential
+
+::: {.formula}
+\[
+e^{At} = I + At + \frac{(At)^2}{2!} + \cdots, \qquad \vec x(t) = e^{At}\vec x(0).
+\]
+With forcing, $\vec x\,' = A\vec x + \vec f(t)$ has the solution
+\[
+\vec x(t) = e^{At}\vec x(0) + \int_0^t e^{A(t-s)}\vec f(s)\,ds .
+\]
+:::
+
+## Coupled oscillators
+
+::: {.formula}
+For $\vec x\,'' = A\vec x$ with $A\vec v = -\omega^2\vec v$ and $\omega > 0$, the **normal mode** is $\vec x = (a\cos\omega t + b\sin\omega t)\,\vec v$.
+:::
+
+## Read further
+
+- Diffy Qs: [systems](https://www.jirka.org/diffyqs/html/sec_introtosys.html), [eigenvalue method](https://www.jirka.org/diffyqs/html/eigenmethod_section.html), [vector fields](https://www.jirka.org/diffyqs/html/sec_twodimaut.html), [second-order systems](https://www.jirka.org/diffyqs/html/sol_section.html), [repeated eigenvalues](https://www.jirka.org/diffyqs/html/sec_multeigen.html), [matrix exponentials](https://www.jirka.org/diffyqs/html/sec_matexp.html), [nonhomogeneous systems](https://www.jirka.org/diffyqs/html/nonhomogsys_section.html)
+- To refresh linear algebra: Diffy Qs, [Appendix A](https://www.jirka.org/diffyqs/html/linalg_appendix.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 10 and 14
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

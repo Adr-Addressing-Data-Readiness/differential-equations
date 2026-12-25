@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: _site
+  render: ["*.qmd", "chapters/*.qmd", "calculators/*.qmd", "contribute/*.qmd", "examples/*.qmd"]
+  resources: ["calculators/*.html", "assets/fonts/*"]
+
+website:
+  title: "Differential Equations"
+  site-url: https://datamath.ca/differential-equations
+  description: "A living textbook for MATH 311 and MATH 321, Trinity Western University"
+  repo-url: https://github.com/Adr-Addressing-Data-Readiness/differential-equations
+  repo-branch: main
+  repo-actions: [edit, issue]
+  search: true
+  page-navigation: true
+  navbar:
+    left:
+      - { text: "Chapters", href: chapters/index.qmd }
+      - { text: "Calculators", href: calculators/index.qmd }
+      - { text: "From the class", href: examples/index.qmd }
+      - { text: "Contribute", href: contribute/index.qmd }
+  sidebar:
+    style: floating
+    contents:
+      - chapters/index.qmd
+      - section: "Both courses"
+        contents:
+          - chapters/01-writing-down.qmd
+          - chapters/02-first-order.qmd
+          - chapters/03-bifurcation.qmd
+          - chapters/04-oscillation.qmd
+          - chapters/05-linear-systems.qmd
+          - chapters/06-nonlinear-systems.qmd
+          - chapters/07-laplace.qmd
+          - chapters/08-series.qmd
+          - chapters/09-small-parameters.qmd
+      - section: "MATH 321"
+        contents: [chapters/10-fourier-pde.qmd]
+      - section: "Further reading"
+        contents: [chapters/11-noise-memory-agents.qmd, chapters/coverage.qmd]
+  page-footer:
+    left: "Living textbook for MATH 311 and MATH 321, Trinity Western University."
+    right:
+      - { text: "About this site", href: about.qmd }
+
+from: markdown+tex_math_single_backslash
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    toc: true
+    toc-title: "On this page"
+    smooth-scroll: false
+    css: assets/fonts.css
+    include-in-header: assets/mathjax.html
+    include-after-body: assets/embed.html

@@ -1,0 +1,44 @@
+---
+title: "Calculators"
+---
+
+::: {.status}
+Written by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+:::
+
+The base calculator has five tools: a slope field with a phase line, a bifurcation diagram, a phase plane, solution graphs for up to four equations, and a 2-by-2 matrix tool.
+
+[Open it on its own page](base.html){.btn .btn-primary target="_blank"} <a class="btn btn-outline-primary" href="base.html" download="my-de-calculator.html">Save a copy</a>
+
+```{=html}
+<iframe class="calc" style="height:1000px" sandbox="allow-scripts" title="Base calculator" src="base.html"></iframe>
+```
+
+## Typing formulas
+
+| You type | It means |
+|---|---|
+| `r y (1 - y/K)` or `ry(1-y/K)` | $ry(1 - y/K)$; every other letter becomes a slider |
+| `e^(-t)`, `exp(-t)`, `sqrt(x)`, `abs(x)` | as usual |
+| `sin(t)`, `arctan(t)` | brackets are needed |
+| `ln(x)` or `log(x)` | natural logarithm |
+| `step(t - 1)` | $u(t - 1)$: 0 before $t = 1$, then 1 |
+| `1/2x` | $\tfrac12x$; write `1/(2x)` for $\dfrac{1}{2x}$ |
+
+The answers are numerical. Near a singularity or over a long chaotic run, ask yourself whether to believe them.
+
+## Make it yours
+
+1. Save a copy. It is one file, and it opens in any browser without the internet.
+2. Open it in a text editor. The part marked **CHANGE THIS PART FIRST** holds the name, the list of tools and the starting equations.
+3. To add a tool, give the whole file to an AI assistant and say what you want. For example: "Add a tool that draws the solution of $x'' + cx' + kx = F\cos\omega t$ and marks its steady amplitude. Keep everything in one file. Do not load anything from the internet."
+4. Test it on a problem you can already solve by hand.
+5. [Send it in](../contribute/index.qmd) with two lines on what you changed and how you tested it.
+
+::: {.callout-important title="Rules for tests"}
+Dr. Tse will announce the rules for using your calculator in quizzes, the midterm and the final exam. Do not rely on this page for them yet.
+:::
+
+## Calculators from the class
+
+None yet.

@@ -1,0 +1,19 @@
+---
+title: "About this site"
+toc: false
+---
+
+This is the course site for MATH 311 (Ordinary Differential Equations) and MATH 321 (Differential Equations) at Trinity Western University in Spring 2027, taught by Dr. Simon Tse. It grows during the term, and students add to it.
+
+## Who wrote what
+
+Each page says who drafted it and who has checked it. The first version of every page, the sample contribution and the base calculator were written by Claude, an AI model made by Anthropic, following Dr. Tse's plan for the course.
+
+## Sources
+
+- Jiří Lebl, [Notes on Diffy Qs](https://www.jirka.org/diffyqs/): the full-length companion. We follow its range of topics and link to its sections. The text and examples here are our own.
+- Lloyd N. Trefethen, Ásgeir Birkisson and Tobin A. Driscoll, [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): the computational point of view.
+
+## Reuse
+
+A licence has not been chosen yet. Until then, please ask before reusing material from this site. The fonts, STIX Two Text and Barlow, are used under the SIL Open Font License.

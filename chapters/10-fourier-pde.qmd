@@ -1,0 +1,103 @@
+---
+title: "10. Fourier series and partial differential equations"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. For MATH 321.
+:::
+
+::: {.phenomenon}
+Pluck a string and heat one end of a rod. Each point now has its own differential equation, tied to its neighbours. The way through is the one from Chapter 5: find the directions that do not interfere with each other. This time the directions are functions.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Solve $y'' + \lambda y = 0$ with two end conditions, and find the eigenvalues.
+- Compute a Fourier series as a sum of projections, and say what it converges to.
+- Solve the heat and wave equations on an interval by separating variables.
+- Explain why heat smooths quickly and waves do not.
+- Use D'Alembert's solution to see waves travel.
+:::
+
+## Boundary value problems
+
+::: {.formula}
+\[
+y'' + \lambda y = 0, \quad y(0) = y(L) = 0 \quad\Longrightarrow\quad \lambda_n = \left(\frac{n\pi}{L}\right)^2, \quad y_n = \sin\frac{n\pi x}{L}, \quad n = 1, 2, \ldots
+\]
+Unlike an initial value problem, a boundary value problem can have no solution, one, or infinitely many.
+:::
+
+## Fourier series
+
+::: {.formula}
+On $[-L, L]$,
+\[
+f(x) \sim \frac{a_0}{2} + \sum_{n=1}^\infty\left(a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\right),
+\]
+\[
+a_n = \frac1L\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\,dx, \qquad b_n = \frac1L\int_{-L}^{L} f(x)\sin\frac{n\pi x}{L}\,dx .
+\]
+Each coefficient is a projection with the inner product $\int fg\,dx$. If $f$ is piecewise smooth, the series converges to $f$ where $f$ is continuous, and to the average of the two sides at a jump.
+:::
+
+Even functions need only cosines and odd functions only sines.
+
+::: {.example}
+**Example: a square wave.** Let $f = -1$ on $(-\pi, 0)$ and $f = 1$ on $(0, \pi)$. It is odd, and
+\[
+f(x) \sim \frac4\pi\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right).
+\]
+At $x = 0$ the series gives $0$, the average of $-1$ and $1$.
+:::
+
+Hear one: [a plucked string as a Fourier series](https://www.desmos.com/calculator/ug4i5ikkoi), a Desmos graph from MATH 223.
+
+## The heat equation
+
+::: {.formula}
+\[
+u_t = k\,u_{xx}, \quad u(0,t) = u(L,t) = 0, \quad u(x,0) = f(x)
+\]
+\[
+u(x,t) = \sum_{n=1}^\infty b_n\,e^{-k(n\pi/L)^2t}\,\sin\frac{n\pi x}{L}, \qquad b_n = \frac2L\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx .
+\]
+:::
+
+::: {.example}
+**Example: $L = \pi$, $k = 1$, $f = 3\sin x + \sin 4x$.**
+\[
+u = 3e^{-t}\sin x + e^{-16t}\sin 4x
+\]
+The fine wiggle dies 16 times faster in the exponent. That is why heat forgets detail.
+:::
+
+## Transport and waves
+
+::: {.formula}
+**Transport:** $u_t + cu_x = 0$ has $u = f(x - ct)$. The shape moves and does not change.
+
+**Wave equation:** $u_{tt} = c^2u_{xx}$ on the whole line, with $u(x,0) = f(x)$ and $u_t(x,0) = g(x)$, has
+\[
+u(x,t) = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct} g(s)\,ds .
+\]
+:::
+
+## Steady states and other eigenvalue problems
+
+::: {.formula}
+**Laplace's equation:** $u_{xx} + u_{yy} = 0$ describes a temperature that no longer changes. Its value at the centre of a disc is the average over the rim.
+
+**Sturm–Liouville:** $\big(p(x)y'\big)' - q(x)y + \lambda r(x)y = 0$ with $p, r > 0$ and suitable end conditions has real eigenvalues, and eigenfunctions of different eigenvalues satisfy $\int y_my_n\,r\,dx = 0$.
+:::
+
+## Read further
+
+- Diffy Qs: [boundary value problems](https://www.jirka.org/diffyqs/html/bvp_section.html), [trigonometric series](https://www.jirka.org/diffyqs/html/ts_section.html), [heat](https://www.jirka.org/diffyqs/html/heateq_section.html), [waves](https://www.jirka.org/diffyqs/html/we_section.html), [D'Alembert](https://www.jirka.org/diffyqs/html/dalemb_section.html), [Laplacian](https://www.jirka.org/diffyqs/html/dirich_section.html), [Sturm–Liouville](https://www.jirka.org/diffyqs/html/slproblems_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 5, 6 and 22
+- Towards graduate study: reaction and diffusion together can make spots and stripes (Turing patterns)
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

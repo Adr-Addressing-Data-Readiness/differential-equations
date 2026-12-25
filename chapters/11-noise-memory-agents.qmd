@@ -1,0 +1,80 @@
+---
+title: "11. Noise, memory and agents"
+---
+
+::: {.status}
+Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. Extension reading.
+:::
+
+::: {.phenomenon}
+So far, the future has depended only on the present, and chance has played no part. Real systems are jostled, they remember, and they are made of individuals. Each of these leads to a kind of model you may meet in graduate school.
+:::
+
+## What you should take away
+
+::: {.objectives}
+- Read $dX = f\,dt + g\,dW$ as "a differential equation plus small random kicks".
+- Know why the size of a kick is $\sqrt h$ and not $h$.
+- See how a memory term can sometimes be traded for one more equation.
+- Compare a population equation with a simulation of its individuals.
+:::
+
+## Noise: stochastic differential equations
+
+::: {.formula}
+\[
+dX = f(X)\,dt + g(X)\,dW
+\]
+**Euler–Maruyama:** with independent standard normal numbers $Z_n$,
+\[
+X_{n+1} = X_n + f(X_n)\,h + g(X_n)\sqrt h\,Z_n .
+\]
+Independent kicks add in variance, so $1/h$ kicks of size $\sqrt h$ have total variance 1.
+:::
+
+::: {.example}
+**Example: a noisy equilibrium.** For $dX = -\theta X\,dt + \sigma\,dW$ with $X(0) = x_0$,
+\[
+\text{mean} = x_0e^{-\theta t}, \qquad \text{variance} = \frac{\sigma^2}{2\theta}\left(1 - e^{-2\theta t}\right).
+\]
+The equilibrium has become a cloud. A weaker pull (smaller $\theta$) means a wider cloud, which is why growing fluctuations can warn of a tipping point.
+:::
+
+## Memory: integro-differential equations
+
+::: {.formula}
+A population limited by its **past** size:
+\[
+x' = x\,(1 - y), \qquad y(t) = \int_{-\infty}^t a\,e^{-a(t-s)}x(s)\,ds .
+\]
+Differentiate the integral, and the memory becomes one more equation:
+\[
+y' = a(x - y).
+\]
+:::
+
+Near $(1, 1)$ the trace is $-a$ and the determinant is $a$. For $a < 4$ the approach is a spiral: a long memory makes the population overshoot.
+
+{{< calc tool="phase" f="x(1 - y)" g="a(x - y)" par="a=0.5:0.05:6" win="-0.2,3,-0.2,3" ic="0.2,0.2" T="40" title="A population that responds to its past" >}}
+
+## Agents: from individuals to equations
+
+::: {.formula}
+**The equation:** with fractions $S$ (susceptible) and $I$ (infected),
+\[
+S' = -\beta SI, \qquad I' = \beta SI - \gamma I .
+\]
+An outbreak grows at first when $\beta S(0)/\gamma > 1$.
+
+**The agents:** in each short step $h$, a susceptible person is infected with probability $\beta Ih$ and an infected person recovers with probability $\gamma h$.
+:::
+
+With many agents who mix evenly, the average follows the equation. With few, an outbreak can die out by luck even when the equation says it must grow.
+
+## Read further
+
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapter 12, random functions and random ODEs
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)
