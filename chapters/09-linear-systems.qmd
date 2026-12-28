@@ -1,9 +1,9 @@
 ---
-title: "5. Linear systems"
+title: "9. Linear systems"
 ---
 
 ::: {.status}
-Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+Weeks 10 and 11. Outline drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}

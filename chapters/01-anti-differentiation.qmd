@@ -1,0 +1,168 @@
+---
+title: "1. Anti-differentiation"
+---
+
+::: {.status}
+Week 1. Drafted by Claude, 29 December 2026, from Dr. Tse's plan for the first week. Not yet checked by him.
+:::
+
+::: {.phenomenon}
+A classmate invents a function, differentiates it, and passes you only the result. Can you find the function? If the result shows only $t$, this is ordinary integration. If your classmate has hidden $y$ inside it, you are solving a differential equation.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Differentiate a function, then rename the pieces you recognise as $y$ or $y'$.
+- Guess the function behind a simple differential equation, and check the guess.
+- Explain why one function can hide behind several equations, and one equation behind many functions.
+- Name the order of an equation, and say whether it is linear and whether it is autonomous.
+- Say which rules of differentiation make an equation linear.
+:::
+
+## The game
+
+1. **Invent** a function $y$ of $t$.
+2. **Differentiate** it once, or twice.
+3. **Rename.** Wherever you see your original $y$ in the result, write $y$. If you differentiated twice, look for $y'$ as well. Rename as much as you can.
+4. **Pass** on only the equation.
+5. Your classmate **finds** a function that fits, and **checks** it by differentiating.
+
+| Invent | Differentiate | Rename and pass |
+|---|---|---|
+| $y = 3e^{2t}$ | $y' = 6e^{2t}$ | $y' = 2y$ |
+| $y = e^{t^2}$ | $y' = 2t\,e^{t^2}$ | $y' = 2ty$ |
+| $y = 1 + 2e^{-3t}$ | $y' = -6e^{-3t}$ | $y' = 3 - 3y$ |
+| $y = \dfrac{1}{1 - t}$ | $y' = \dfrac{1}{(1 - t)^2}$ | $y' = y^2$ |
+| $y = \tan t$ | $y' = \sec^2 t$ | $y' = 1 + y^2$ |
+| $y = \sin t$ | $y'' = -\sin t$ | $y'' = -y$ |
+
+The renaming is the new step. Without it, the third column would be a list of integrals.
+
+::: {.example}
+**Example: checking a guess.** You receive $y' = 3 - 3y$ and guess $y = 1 + 2e^{-3t}$.
+
+- Left side: $y' = -6e^{-3t}$.
+- Right side: $3 - 3(1 + 2e^{-3t}) = -6e^{-3t}$.
+
+They agree, so the guess is a solution. You never need to know where a guess came from in order to check it.
+:::
+
+## One function, several equations
+
+::: {.example}
+**Example.** Let $y = e^{e^t}$. The chain rule gives $y' = e^t\,e^{e^t}$. There are two ways to rename:
+
+- Rename only the second factor: $y' = e^t\,y$.
+- Notice also that $e^t = \ln y$: $y' = y\ln y$.
+
+Both are correct. The first contains $t$ and is linear. The second has no $t$ at all, but it is not linear.
+:::
+
+## One equation, many functions
+
+::: {.formula}
+Differentiating destroys constants. Both $y = 3e^{2t}$ and $y = -7e^{2t}$ give $y' = 2y$, and so does $y = Ce^{2t}$ for every number $C$.
+
+- One derivative loses one constant. Two derivatives lose two: $y'' = -y$ hides $y = C_1\cos t + C_2\sin t$.
+- An **initial value**, such as $y(0) = 3$, says which one your classmate had in mind.
+:::
+
+## Why "linear" means what it means
+
+Look at what the rules of differentiation do to $y$.
+
+::: {.formula}
+\[
+(y + z)' = y' + z', \qquad (cy)' = c\,y', \qquad \big(g(t)\,y\big)' = g(t)\,y' + g'(t)\,y .
+\]
+In every rule, $y$ and $y'$ appear only to the first power, multiplied by functions of $t$.
+:::
+
+So an equation is called **linear** when it is built in the same way:
+
+::: {.formula}
+\[
+y' + p(t)\,y = q(t), \qquad y'' + p(t)\,y' + q(t)\,y = g(t).
+\]
+The functions of $t$ may be as complicated as you like. What is not allowed is $y^2$, $yy'$, $\sin y$, and so on.
+:::
+
+The chain rule fits in too. If $y = e^{G(t)}$, then $y' = G'(t)\,y$: the chain rule brings out a function of $t$ and leaves $y$ as it was. In [Chapter 3](03-first-order.qmd) we use this backwards, and it solves every linear equation of first order.
+
+## The words we use
+
+::: {.formula}
+**Order:** the highest derivative that appears.
+
+**Autonomous:** $t$ does not appear on its own, as in $y' = f(y)$.
+
+**Initial value problem:** the equation together with enough starting values.
+:::
+
+| Equation | Order | Linear? | Autonomous? |
+|---|---|---|---|
+| $y' = 2ty$ | 1 | yes | no |
+| $y' = y\ln y$ | 1 | no | yes |
+| $y'' = -y$ | 2 | yes | yes |
+| $\theta'' + \sin\theta = 0$ | 2 | no | yes |
+
+## Check yourself
+
+::: {.callout-note collapse="true" title="Your classmate passes you y' = −t/y. What could y be?"}
+$y = \sqrt{1 - t^2}$ works, because $y' = \dfrac{-t}{\sqrt{1 - t^2}} = -\dfrac{t}{y}$. More generally $t^2 + y^2 = C$: the hidden functions are arcs of circles.
+:::
+
+::: {.callout-note collapse="true" title="You start from y = t² (for t > 0). Write two different equations for it."}
+$y' = 2t = \dfrac{2y}{t}$, which is linear, and $y' = 2\sqrt y$, which is autonomous.
+:::
+
+::: {.callout-note collapse="true" title="Is y' = sin(t²) y + eᵗ linear?"}
+Yes. $\sin(t^2)$ and $e^t$ are only functions of $t$. The dependent variable $y$ appears to the first power.
+:::
+
+## ★ Exact equations {.friday}
+
+::: {.friday-note}
+Friday, week 1. MATH 321. This section uses partial derivatives.
+:::
+
+Play the same game with a function of two variables. Invent $F(x, y)$, set it equal to a constant, and differentiate along the curve.
+
+::: {.formula}
+If $F(x, y(x)) = C$, the chain rule gives
+\[
+\frac{\partial F}{\partial x} + \frac{\partial F}{\partial y}\,\frac{dy}{dx} = 0, \qquad\text{or}\qquad M\,dx + N\,dy = 0
+\]
+with $M = \dfrac{\partial F}{\partial x}$ and $N = \dfrac{\partial F}{\partial y}$. An equation that comes from some $F$ in this way is **exact**.
+
+**Test**, on a region without holes: exact when $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$, because the order of the two differentiations does not matter.
+:::
+
+::: {.example}
+**Example: find the hidden $F$.** You receive $(2xy + 1)\,dx + (x^2 + 2y)\,dy = 0$.
+
+- Test: $\dfrac{\partial}{\partial y}(2xy + 1) = 2x$ and $\dfrac{\partial}{\partial x}(x^2 + 2y) = 2x$. They match.
+- Undo the first derivative: $F = x^2y + x + \varphi(y)$.
+- Match the second: $x^2 + \varphi'(y) = x^2 + 2y$, so $\varphi = y^2$.
+\[
+x^2y + x + y^2 = C .
+\]
+In the language of MATH 223, $\langle M, N\rangle$ is a gradient field and $F$ is its potential.
+:::
+
+::: {.example}
+**Example: do not tidy up.** Start from $x^2y^3 = C$, which gives $2xy^3\,dx + 3x^2y^2\,dy = 0$. A helpful classmate divides by $xy^2$ and passes on
+\[
+2y\,dx + 3x\,dy = 0 .
+\]
+Now $\dfrac{\partial}{\partial y}(2y) = 2$ but $\dfrac{\partial}{\partial x}(3x) = 3$. The equation is no longer exact, although its solutions are the same. The missing factor $xy^2$ is an **integrating factor**.
+:::
+
+## Read further
+
+- Diffy Qs: [introduction](https://www.jirka.org/diffyqs/html/introde_section.html), [classification](https://www.jirka.org/diffyqs/html/classification_section.html), [integrals as solutions](https://www.jirka.org/diffyqs/html/integralsols_section.html), ★ [exact equations](https://www.jirka.org/diffyqs/html/exact_section.html)
+
+## From the class
+
+Nothing here yet. [Pass us an equation](../contribute/index.qmd)

@@ -1,0 +1,143 @@
+---
+title: "10. Nonlinear systems and chaos"
+---
+
+::: {.status}
+Weeks 12 to 14. Outline drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse. **Chaos is one of three ideas to master.**
+:::
+
+::: {.phenomenon}
+Two species compete, a heart keeps its beat, and the weather refuses to be predicted. None of these has a formula for its solution. Each can be understood by finding the equilibria, zooming in, and then asking what happens in between.
+:::
+
+## What you should be able to do
+
+::: {.objectives}
+- Find the equilibria of a two-variable system from its nullclines.
+- Linearise at an equilibrium and classify it.
+- Say when the linearisation can be trusted, and when it cannot.
+- Use a conserved quantity to draw trajectories.
+- Recognise a limit cycle, and explain how it differs from a centre.
+- Explain sensitive dependence, and why it limits prediction although the equations contain no chance.
+:::
+
+## Linearise by zooming in
+
+Near an equilibrium, use the idea of [Chapter 4](04-small-parameters.qmd) once more. The small quantity is the displacement.
+
+::: {.formula}
+Put $x = x^* + u$ and $y = y^* + v$ with $u$, $v$ small. Substitute, and **drop every product** of $u$ and $v$, such as $u^2$, $uv$ and $v^2$. What remains is a linear system
+\[
+\begin{bmatrix} u \\ v \end{bmatrix}' = J\begin{bmatrix} u \\ v \end{bmatrix}.
+\]
+If no eigenvalue of $J$ has real part zero, the nonlinear portrait near the equilibrium looks like the linear one. If $J$ gives a **centre**, the dropped terms decide.
+:::
+
+::: {.example}
+**Example: two competing species.**
+\[
+x' = x(3 - x - 2y), \qquad y' = y(2 - x - y)
+\]
+The equilibria are $(0,0)$, $(3,0)$, $(0,2)$ and $(1,1)$. Near $(1,1)$ put $x = 1 + u$, $y = 1 + v$:
+\[
+\begin{aligned}
+u' &= (1 + u)(-u - 2v) = -u - 2v + \text{products} \\
+v' &= (1 + v)(-u - v) = -u - v + \text{products}
+\end{aligned}
+\]
+So $J = \begin{bmatrix} -1 & -2 \\ -1 & -1 \end{bmatrix}$ and $\det J = -1 < 0$: coexistence is a saddle. Except for special starting points, one species wins, and the start decides which.
+:::
+
+::: {.example}
+**Example: a pendulum standing on its head.** With $x = \theta$ and $y = \theta'$, $x' = y$ and $y' = -\sin x$. Near $x = \pi$ put $x = \pi + u$. Then $-\sin(\pi + u) = \sin u \approx u$, so $u'' = u$. One solution grows like $e^t$: unstable.
+:::
+
+{{< calc tool="phase" f="x(3 - x - 2y)" g="y(2 - x - y)" win="-0.3,4,-0.3,3.3" ic="2,2.2" title="Two competing species" >}}
+
+## Energy
+
+::: {.example}
+**Example: the pendulum.** Multiply $\theta'' + \sin\theta = 0$ by $\theta'$. Both terms are now derivatives, by the chain rule:
+\[
+\left(\tfrac12(\theta')^2 - \cos\theta\right)' = 0 .
+\]
+So $E = \tfrac12(\theta')^2 - \cos\theta$ keeps its value, and each trajectory stays on one level curve of $E$. This settles the case that linearisation could not: hanging still is a true centre.
+:::
+
+## ★ The Jacobian, and exact equations again {.friday}
+
+::: {.friday-note}
+Friday, week 12. MATH 321. This section uses partial derivatives.
+:::
+
+::: {.formula}
+**The Jacobian.** For $x' = f(x, y)$, $y' = g(x, y)$, the linear approximation of $f$ and $g$ gives $J$ directly:
+\[
+J = \begin{bmatrix} \dfrac{\partial f}{\partial x} & \dfrac{\partial f}{\partial y} \\[2ex] \dfrac{\partial g}{\partial x} & \dfrac{\partial g}{\partial y} \end{bmatrix}_{(x^*, y^*)} .
+\]
+For the competing species this is $\begin{bmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{bmatrix}$. At $(1,1)$ it agrees with the matrix found by dropping products.
+:::
+
+::: {.formula}
+**Conserved quantities.** By the chain rule, $E(x, y)$ keeps its value along every trajectory when
+\[
+\frac{\partial E}{\partial x}\,f + \frac{\partial E}{\partial y}\,g = 0 .
+\]
+The trajectories solve $g\,dx - f\,dy = 0$. If this equation is exact, or becomes exact after multiplying by a factor, its hidden function is $E$.
+:::
+
+::: {.example}
+**Example: predator and prey.** $x' = x(\alpha - \beta y)$, $y' = y(\delta x - \gamma)$. The equation $y(\delta x - \gamma)\,dx - x(\alpha - \beta y)\,dy = 0$ is not exact. Divide by $xy$:
+\[
+\left(\delta - \frac{\gamma}{x}\right)dx + \left(\beta - \frac{\alpha}{y}\right)dy = 0 \quad\Rightarrow\quad E = \delta x - \gamma\ln x + \beta y - \alpha\ln y .
+\]
+The trajectories are closed curves around $(\gamma/\delta,\, \alpha/\beta)$, so both populations rise and fall forever, with period close to $2\pi/\sqrt{\alpha\gamma}$ near the centre. This is the game of week 1, played on a whole system.
+:::
+
+::: {.formula}
+**No closed trajectories** lie in a region without holes where $\dfrac{\partial f}{\partial x} + \dfrac{\partial g}{\partial y}$ keeps one sign.
+:::
+
+## Limit cycles
+
+::: {.formula}
+A **limit cycle** is an isolated closed trajectory. In the van der Pol equation
+\[
+x'' - \mu(1 - x^2)x' + x = 0, \qquad \mu > 0,
+\]
+small motions grow, large motions shrink, and every nonzero solution approaches the same cycle.
+:::
+
+For small $\mu$ the cycle has amplitude close to 2.
+
+{{< calc tool="phase" f="y" g="mu(1 - x^2) y - x" par="mu=1:0:4" win="-4,4,-5,5" ic="0.3,0" title="The van der Pol limit cycle" >}}
+
+## Chaos
+
+::: {.formula}
+**The Lorenz equations**
+\[
+x' = \sigma(y - x), \qquad y' = x(\rho - z) - y, \qquad z' = xy - \beta z .
+\]
+For $\sigma = 10$, $\rho = 28$, $\beta = 8/3$, two solutions that start a distance $\delta_0$ apart separate like
+\[
+\delta(t) \approx \delta_0\,e^{\lambda t}, \qquad \lambda \approx 0.9,
+\]
+until the gap is as large as the attractor itself.
+:::
+
+Each extra digit of accuracy in the start buys only about $\ln 10/0.9 \approx 2.6$ more units of time. An autonomous system needs at least three variables to do this, because in the plane trajectories cannot cross and so have no room.
+
+The two solutions below start 0.001 apart.
+
+{{< calc tool="graphs" f="sigma(y - x)" g="x(rho - z) - y" h="x y - beta z" par="sigma=10:0:20,rho=28:0:40,beta=2.6667:0:5" ic="1,1,1" T="30" view="t0" shift="0.001" title="Sensitive dependence in the Lorenz equations" >}}
+
+## Read further
+
+- Diffy Qs: [linearization](https://www.jirka.org/diffyqs/html/linearization_section.html), [stability](https://www.jirka.org/diffyqs/html/nlinstability_section.html), [applications](https://www.jirka.org/diffyqs/html/nlinapps_section.html), [limit cycles](https://www.jirka.org/diffyqs/html/limitcycles_section.html), [chaos](https://www.jirka.org/diffyqs/html/sec_chaos.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 9, 13, 14 and 15
+- Towards graduate study: Lyapunov exponents, strange attractors, Poincaré maps
+
+## From the class
+
+Nothing here yet. [Add an example](../contribute/index.qmd)

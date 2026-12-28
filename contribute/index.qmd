@@ -10,6 +10,7 @@ Draft page by Claude, 25 December 2026. The process is being tested, and Dr. Tse
 
 | Kind | What it needs |
 |---|---|
+| **An equation to guess** | The equation, the function hidden behind it, and one trap |
 | **A model** | A phenomenon you noticed, the equation you wrote for it, and why each term is there |
 | **A worked example** | The problem, the solution, and what it shows |
 | **A calculator** | The file, what you changed, and how you tested it |

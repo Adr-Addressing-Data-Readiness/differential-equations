@@ -1,0 +1,36 @@
+---
+title: "Week by week"
+toc: false
+---
+
+::: {.status}
+Proposed by Claude, 29 December 2026. Class days are confirmed; Dr. Tse has not confirmed the topics yet. Quizzes and due dates are on MS Teams, not here.
+:::
+
+MATH 311 and MATH 321 meet together on Mondays and Wednesdays. **Fridays (★) are for MATH 321.** Everything that needs partial derivatives happens on a Friday, so MATH 311 students can skip every starred section and miss nothing they need later.
+
+::: {.schedule}
+| Week of | Monday | Wednesday | Friday, MATH 321 |
+|---|---|---|---|
+| **1**<br>4&nbsp;Jan | Classes have not started | [Anti-differentiation: invent, differentiate, rename, pass](chapters/01-anti-differentiation.qmd) | ★ [Exact equations](chapters/01-anti-differentiation.qmd#exact-equations) |
+| **2**<br>11&nbsp;Jan | [Writing one down; slope fields; Euler](chapters/02-writing-down.qmd) | [Separable equations: the chain rule backwards](chapters/03-first-order.qmd) | *Seminar*: exact equations and lost factors |
+| **3**<br>18&nbsp;Jan | [Linear equations: why "linear", and the integrating factor](chapters/03-first-order.qmd) | [Equilibria, stability, blow-up](chapters/03-first-order.qmd) | ★ [Transport and travelling waves](chapters/03-first-order.qmd#transport-the-chain-rule-along-a-moving-point) |
+| **4**<br>25&nbsp;Jan | [Small parameters in algebra; stability as a first correction](chapters/04-small-parameters.qmd) | [Correcting a differential equation; two warnings](chapters/04-small-parameters.qmd) | *Seminar*: characteristics and D'Alembert |
+| **5**<br>1&nbsp;Feb | [When equilibria change](chapters/05-bifurcation.qmd) | [Second order: the game with two derivatives; constant coefficients](chapters/06-oscillation.qmd) | ★ [Fourier series](chapters/06-oscillation.qmd#fourier-series-functions-that-do-not-interfere) |
+| **6**<br>8&nbsp;Feb | [Complex roots, damping, vibration](chapters/06-oscillation.qmd) | [A tiny mass: the boundary layer](chapters/06-oscillation.qmd) | *Seminar*: Fourier series |
+| 15&nbsp;Feb | **Study week: no classes** | | |
+| **7**<br>22&nbsp;Feb | [Forcing and resonance](chapters/06-oscillation.qmd) | [When a small correction grows: the pendulum's rhythm](chapters/06-oscillation.qmd) | ★ [Two clocks](chapters/06-oscillation.qmd#two-clocks-the-chain-rule-with-two-times) |
+| **8**<br>1&nbsp;Mar | [The Laplace transform and its rules](chapters/07-laplace.qmd) | [Switches](chapters/07-laplace.qmd) | *Seminar*: two clocks |
+| **9**<br>8&nbsp;Mar | [Impulse and convolution](chapters/07-laplace.qmd) | [Power series and recurrences](chapters/08-series.qmd) | ★ [The heat equation](chapters/08-series.qmd#the-heat-equation-an-infinite-sum-of-solutions) |
+| **10**<br>15&nbsp;Mar | [Singular points; where a series stops](chapters/08-series.qmd) | [From one equation to a system; eigenvalues](chapters/09-linear-systems.qmd) | *Seminar*: heat, and Weierstrass's theorem |
+| **11**<br>22&nbsp;Mar | [Phase portraits: trace and determinant](chapters/09-linear-systems.qmd) | [The matrix exponential; coupled oscillators](chapters/09-linear-systems.qmd) | **Good Friday: no class** |
+| **12**<br>29&nbsp;Mar | **Easter Monday: no class** | [Linearise by zooming in; energy](chapters/10-nonlinear-systems.qmd) | ★ [The Jacobian, and exact equations again](chapters/10-nonlinear-systems.qmd#the-jacobian-and-exact-equations-again) |
+| **13**<br>5&nbsp;Apr | [Limit cycles](chapters/10-nonlinear-systems.qmd) | [Chaos](chapters/10-nonlinear-systems.qmd) | *Seminar*: limit cycles by two clocks |
+| **14**<br>12&nbsp;Apr | Looking back; last class |  |  |
+:::
+
+## Two threads to follow
+
+**The chain rule.** On Mondays and Wednesdays it runs backwards in one variable: separable equations, integrating factors, energy. On Fridays it has several variables: exact equations, transport, two clocks, the Jacobian, conserved quantities.
+
+**Small parameters.** They start in week 4 and return for the boundary layer (week 6), the pendulum (week 7) and the linearisation of systems (week 12).

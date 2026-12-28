@@ -1,9 +1,9 @@
 ---
-title: "2. First-order equations"
+title: "3. First-order equations"
 ---
 
 ::: {.status}
-Drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+Weeks 2 and 3. Drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}
@@ -13,14 +13,17 @@ Some quantities settle down, some switch between two fates, and some reach infin
 ## What you should be able to do
 
 ::: {.objectives}
-- Recognise separable, linear and exact equations, and solve simple ones by hand.
+- Recognise separable and linear equations, and solve simple ones by hand.
+- Say which rule of differentiation each method undoes.
 - Use a substitution when it turns a new equation into an old one.
 - Find every equilibrium of $y' = f(y)$ and decide its stability from a phase line.
 - Say when a solution must exist, when it is the only one, and how it can blow up.
 - Tell a singularity you can see in the equation from one that depends on the starting value.
 :::
 
-## Separable equations
+## Separable equations: the chain rule backwards
+
+If $K(y)$ has derivative $\dfrac{1}{k(y)}$, the chain rule says $\big(K(y(t))\big)' = \dfrac{y'}{k(y)}$. So divide by $k(y)$ and integrate both sides.
 
 ::: {.formula}
 \[
@@ -37,17 +40,23 @@ Dividing by $k(y)$ loses the constant solutions where $k(y) = 0$. Write those do
 The lost constant solution is $y = 0$.
 :::
 
-## Linear equations
+## Linear equations: the product rule and the chain rule backwards
+
+Let $P$ be any function with $P' = p$. Differentiate $e^{P(t)}y$. The product rule gives two terms, and the chain rule brings $p$ out of the exponential:
+\[
+\left(e^{P}y\right)' = e^{P}y' + e^{P}p\,y = e^{P}\left(y' + p\,y\right).
+\]
+The bracket is the left side of a linear equation. So multiply by $e^P$, and the left side becomes one derivative.
 
 ::: {.formula}
 \[
-y' + p(t)\,y = q(t), \qquad \mu(t) = e^{\int p\,dt}, \qquad (\mu y)' = \mu q .
+y' + p(t)\,y = q(t), \qquad \mu = e^{P}, \quad P' = p, \qquad (\mu y)' = \mu q .
 \]
-Multiply by $\mu$, integrate both sides, then divide by $\mu$.
+Multiply by the **integrating factor** $\mu$, integrate both sides, then divide by $\mu$.
 :::
 
 ::: {.example}
-**Example: the salt tank from Chapter 1.** For $S' + 0.03\,S = 0.6$ and $S(0) = 0$, take $\mu = e^{0.03t}$:
+**Example: the salt tank from Chapter 2.** For $S' + 0.03\,S = 0.6$ and $S(0) = 0$, take $\mu = e^{0.03t}$:
 \[
 \left(e^{0.03t}S\right)' = 0.6\,e^{0.03t} \;\Rightarrow\; S = 20\left(1 - e^{-0.03t}\right).
 \]
@@ -70,30 +79,6 @@ The answer has two parts, and this split will return in every linear problem: th
 y = \frac{1}{1 + Ce^{-t}}, \qquad C = \frac{1}{y(0)} - 1 .
 \]
 A nonlinear equation was linear in the right variable.
-:::
-
-## Exact equations
-
-::: {.formula}
-\[
-M(x,y)\,dx + N(x,y)\,dy = 0 \quad\text{is exact when}\quad \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}
-\]
-on a region without holes. Then there is an $F$ with $\dfrac{\partial F}{\partial x} = M$ and $\dfrac{\partial F}{\partial y} = N$, and the solutions are the level curves $F(x, y) = C$.
-:::
-
-::: {.aside-note}
-**New to partial derivatives?** $\dfrac{\partial M}{\partial y}$ means: differentiate with respect to $y$ and treat $x$ as a constant.
-:::
-
-::: {.example}
-**Example: $(2xy + 1)\,dx + (x^2 + 2y)\,dy = 0$.**
-
-- Test: $\dfrac{\partial}{\partial y}(2xy + 1) = 2x$ and $\dfrac{\partial}{\partial x}(x^2 + 2y) = 2x$. They match.
-- Integrate $M$ in $x$: $F = x^2y + x + \varphi(y)$.
-- Match $N$: $x^2 + \varphi'(y) = x^2 + 2y$, so $\varphi = y^2$.
-\[
-x^2y + x + y^2 = C .
-\]
 :::
 
 ## Equilibria and the phase line
@@ -122,7 +107,7 @@ the equilibria are $0$, $a$ and $1$. The sign of $f$ makes $0$ and $1$ stable an
 For $y' = f(t, y)$, $y(t_0) = y_0$:
 
 - If $f$ is continuous near $(t_0, y_0)$, a solution **exists** for some time.
-- If $\dfrac{\partial f}{\partial y}$ is also continuous there, that solution is **unique**, so two solution curves cannot cross there.
+- If the derivative of $f$ with respect to $y$, with $t$ held fixed, is also continuous there, that solution is **unique**, so two solution curves cannot cross there.
 :::
 
 The theorem promises only *some* time. How much depends on the equation.
@@ -136,7 +121,7 @@ which becomes infinite at $t = 1/y_0$. Nothing in $y' = y^2$ warns you about tha
 :::
 
 ::: {.example}
-**Example: uniqueness fails.** Both $y = 0$ and $y = t^3$ solve $y' = 3y^{2/3}$, $y(0) = 0$. The derivative $\dfrac{\partial f}{\partial y} = 2y^{-1/3}$ is not continuous at $y = 0$.
+**Example: uniqueness fails.** Both $y = 0$ and $y = t^3$ solve $y' = 3y^{2/3}$, $y(0) = 0$. The derivative of $3y^{2/3}$ is $2y^{-1/3}$, which is not continuous at $y = 0$.
 :::
 
 Start several solutions of $y' = y^2$ below, and compare the blow-up times.
@@ -157,9 +142,41 @@ No. The constant $y = 1$ is a solution, and by uniqueness two solutions cannot m
 $y = \tan t$, which blows up at $t = \pi/2$. There is no equilibrium to stop it.
 :::
 
+## ★ Transport: the chain rule along a moving point {.friday}
+
+::: {.friday-note}
+Friday, week 3. MATH 321. This section uses partial derivatives.
+:::
+
+Smoke drifts with the wind. Its density $u(x, t)$ depends on place and time. Walk along with speed $x'(t)$ and record what you see. The chain rule gives
+\[
+\frac{d}{dt}\,u(x(t), t) = u_t + x'(t)\,u_x .
+\]
+
+::: {.formula}
+**Transport equation:** $u_t + a(x,t)\,u_x = 0$. Walk with speed $x' = a(x, t)$, and $u$ does not change along your path. The path is a **characteristic**, and finding it is a first-order equation from this chapter.
+
+For constant speed $c$, with $u(x, 0) = f(x)$: $\;u = f(x - ct)$.
+:::
+
+::: {.example}
+**Example: $u_t + x\,u_x = 0$, $u(x, 0) = f(x)$.** The paths solve $x' = x$, so $x = x_0e^t$. The value at $(x, t)$ came from $x_0 = xe^{-t}$:
+\[
+u(x, t) = f\left(xe^{-t}\right).
+\]
+The shape is stretched as it is carried outwards.
+:::
+
+::: {.formula}
+**The wave equation** $u_{tt} = c^2u_{xx}$ is two transports, one in each direction. With $u(x,0) = f(x)$ and $u_t(x,0) = g(x)$, D'Alembert's solution is
+\[
+u(x,t) = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct} g(s)\,ds .
+\]
+:::
+
 ## Read further
 
-- Diffy Qs: [integrals](https://www.jirka.org/diffyqs/html/integralsols_section.html), [separable](https://www.jirka.org/diffyqs/html/separable_section.html), [linear](https://www.jirka.org/diffyqs/html/intfactor_section.html), [substitution](https://www.jirka.org/diffyqs/html/substitution_section.html), [autonomous](https://www.jirka.org/diffyqs/html/auteq_section.html), [exact](https://www.jirka.org/diffyqs/html/exact_section.html)
+- Diffy Qs: [separable](https://www.jirka.org/diffyqs/html/separable_section.html), [linear](https://www.jirka.org/diffyqs/html/intfactor_section.html), [substitution](https://www.jirka.org/diffyqs/html/substitution_section.html), [autonomous](https://www.jirka.org/diffyqs/html/auteq_section.html), ★ [first-order linear PDEs](https://www.jirka.org/diffyqs/html/fopde_section.html), ★ [D'Alembert](https://www.jirka.org/diffyqs/html/dalemb_section.html)
 - [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 2, 3 and 11
 
 ## From the class

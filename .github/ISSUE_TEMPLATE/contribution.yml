@@ -9,23 +9,23 @@ body:
     id: kind
     attributes:
       label: What are you sending?
-      options: [A model, A worked example, A calculator, A link, A correction]
+      options: [An equation for others to guess, A model, A worked example, A calculator, A link, A correction]
     validations: { required: true }
   - type: dropdown
     id: chapter
     attributes:
       label: Which chapter does it belong to?
       options:
-        - 1. Writing down a differential equation
-        - 2. First-order equations
-        - 3. When equilibria change
-        - 4. Oscillation
-        - 5. Linear systems
-        - 6. Nonlinear systems and chaos
+        - 1. Anti-differentiation
+        - 2. Writing one down
+        - 3. First-order equations
+        - 4. Small parameters
+        - 5. When equilibria change
+        - 6. Oscillation
         - 7. The Laplace transform
         - 8. Series and singular points
-        - 9. Small parameters
-        - 10. Fourier series and partial differential equations
+        - 9. Linear systems
+        - 10. Nonlinear systems and chaos
         - 11. Noise, memory and agents
         - Not sure
     validations: { required: true }
