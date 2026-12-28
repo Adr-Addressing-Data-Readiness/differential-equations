@@ -4,7 +4,7 @@ toc: false
 ---
 
 ::: {.status}
-Proposed by Claude, 29 December 2026. Dr. Tse has not confirmed it, and class days are still to be confirmed. Quizzes and due dates are on MS Teams, not here.
+Proposed by Claude, 29 December 2026. Class days are confirmed; Dr. Tse has not confirmed the topics yet. Quizzes and due dates are on MS Teams, not here.
 :::
 
 MATH 311 and MATH 321 meet together on Mondays and Wednesdays. **Fridays (★) are for MATH 321.** Everything that needs partial derivatives happens on a Friday, so MATH 311 students can skip every starred section and miss nothing they need later.
