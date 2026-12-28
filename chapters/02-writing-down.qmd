@@ -1,21 +1,19 @@
 ---
-title: "1. Writing down a differential equation"
+title: "2. Writing one down"
 ---
 
 ::: {.status}
-Drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+Week 2, Monday. Drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}
-A tank, a cup of coffee, a rumour and a fish population have one thing in common. We rarely know the quantity itself, but we can say how fast it changes and why. A differential equation is that sentence, written in symbols.
+A tank, a cup of coffee, a rumour and a fish population have one thing in common. We rarely know the quantity itself, but we can say how fast it changes and why. A differential equation is that sentence, written in symbols. This time nobody has invented the function for us.
 :::
 
 ## What you should be able to do
 
 ::: {.objectives}
 - Turn "rate of change equals rate in minus rate out" into an equation, with units that agree.
-- Name the order of an equation, and say whether it is linear and whether it is autonomous.
-- Check whether a given function is a solution.
 - Sketch solutions from a slope field without solving anything.
 - Remove units by scaling, and name the numbers that are left.
 - Take a few steps of Euler's method by hand.
@@ -51,35 +49,6 @@ S' = 0.6 - 0.03\,S, \qquad S(0) = 0.
 Before solving, ask where it settles: $S' = 0$ when $S = 20$ kg. That is 0.2 kg/L, the concentration of the incoming brine.
 :::
 
-## The words we use
-
-::: {.formula}
-**Order:** the highest derivative that appears.
-
-**Linear:** $y$ and its derivatives appear only to the first power, multiplied by functions of $t$.
-
-**Autonomous:** $t$ does not appear on its own, as in $y' = f(y)$.
-
-**Initial value problem:** the equation together with a starting value, $y' = f(t, y)$, $y(t_0) = y_0$.
-:::
-
-| Equation | Order | Linear? | Autonomous? |
-|---|---|---|---|
-| $S' = 0.6 - 0.03S$ | 1 | yes | yes |
-| $y' = ry(1 - y/K)$ | 1 | no | yes |
-| $x'' + x = \cos 2t$ | 2 | yes | no |
-| $\theta'' + \sin\theta = 0$ | 2 | no | yes |
-
-::: {.example}
-**Example: checking a solution.** Does $y = 1 + 2e^{-3t}$ solve $y' = 3 - 3y$, $y(0) = 3$?
-
-- Left side: $y' = -6e^{-3t}$.
-- Right side: $3 - 3(1 + 2e^{-3t}) = -6e^{-3t}$.
-- Start: $y(0) = 1 + 2 = 3$.
-
-All three agree, so it is the solution. You never need to know where a solution came from in order to check it.
-:::
-
 ## Slope fields
 
 ::: {.formula}
@@ -110,7 +79,7 @@ Measure $y$ in units of $K$ and time in units of $1/r$, so $y = Ku$ and $\tau = 
 Three numbers have become one. Whether the population survives depends only on $h$: the harvest compared with what the population can regrow.
 :::
 
-This one step returns twice. In [Chapter 3](03-bifurcation.qmd) we ask what happens as $h$ grows. In [Chapter 9](09-small-parameters.qmd) we ask what happens when the number that is left is very small.
+This one step returns twice. In [Chapter 4](04-small-parameters.qmd) we ask what happens when the number that is left is very small. In [Chapter 5](05-bifurcation.qmd) we ask what happens as $h$ grows.
 
 ## Numbers from an equation: Euler's method
 
@@ -146,7 +115,7 @@ The left side is degrees per minute and $T - 20$ is in degrees, so $k$ is in 1/m
 
 ## Read further
 
-- Diffy Qs: [introduction to differential equations](https://www.jirka.org/diffyqs/html/introde_section.html), [classification](https://www.jirka.org/diffyqs/html/classification_section.html), [slope fields](https://www.jirka.org/diffyqs/html/slopefields_section.html), [Euler's method](https://www.jirka.org/diffyqs/html/numer_section.html)
+- Diffy Qs: [introduction to differential equations](https://www.jirka.org/diffyqs/html/introde_section.html), [slope fields](https://www.jirka.org/diffyqs/html/slopefields_section.html), [Euler's method](https://www.jirka.org/diffyqs/html/numer_section.html)
 - Trefethen, Birkisson and Driscoll, [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapters 1 and 2
 
 ## From the class

@@ -1,9 +1,9 @@
 ---
-title: "3. When equilibria change"
+title: "5. When equilibria change"
 ---
 
 ::: {.status}
-Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. **One of three ideas to master.**
+Week 5, Monday. Outline drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse. **One of three ideas to master.**
 :::
 
 ::: {.phenomenon}
@@ -23,9 +23,9 @@ A fishery is harvested a little more each year and looks healthy. One year, a sm
 
 ::: {.formula}
 \[
-f(y; r) = 0 \quad\text{and}\quad \frac{\partial f}{\partial y}(y; r) = 0 .
+f(y) = 0 \quad\text{and}\quad f'(y) = 0 \qquad \text{at the same value of } r .
 \]
-The first says "equilibrium". The second says that its stability is about to change.
+Hold $r$ fixed when you differentiate. The first equation says "equilibrium". The second says that the test from [Chapter 4](04-small-parameters.qmd), $u' = f'(y^*)\,u$, has stopped deciding.
 :::
 
 ## The three basic pictures

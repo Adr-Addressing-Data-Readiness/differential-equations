@@ -3,7 +3,7 @@ title: "8. Series and singular points"
 ---
 
 ::: {.status}
-Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+Weeks 9 and 10. Outline drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}
@@ -49,6 +49,39 @@ Below, $x$ is the solution $y_1$. It oscillates faster as the spring stiffens. H
 **Example: an invisible limit.** In $y'' + \dfrac{1}{1 + t^2}\,y = 0$ nothing goes wrong for real $t$. The singular points are $t = \pm i$, at distance 1 from 0, so a series about 0 is guaranteed only for $|t| < 1$.
 :::
 
+## ★ The heat equation: an infinite sum of solutions {.friday}
+
+::: {.friday-note}
+Friday, week 9. MATH 321. This section uses partial derivatives and the Fourier series of week 5.
+:::
+
+A power series adds up powers of $t$. Here we add up solutions, one for each sine. Look for $u(x,t) = X(x)\,T(t)$. The equation $u_t = k\,u_{xx}$ separates into $T' = -k\lambda T$ and $X'' + \lambda X = 0$, and both are ordinary equations that we have met.
+
+::: {.formula}
+\[
+u_t = k\,u_{xx}, \quad u(0,t) = u(L,t) = 0, \quad u(x,0) = f(x)
+\]
+\[
+u(x,t) = \sum_{n=1}^\infty b_n\,e^{-k(n\pi/L)^2t}\,\sin\frac{n\pi x}{L}, \qquad b_n = \frac2L\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx .
+\]
+:::
+
+::: {.example}
+**Example: $L = \pi$, $k = 1$, $f = 3\sin x + \sin 4x$.**
+\[
+u = 3e^{-t}\sin x + e^{-16t}\sin 4x
+\]
+The fine wiggle dies 16 times faster in the exponent. That is why heat forgets detail.
+:::
+
+Heat turns any continuous starting shape into a function with a power series that converges everywhere. Stop that series after enough terms, and a polynomial lies as close to the starting shape as you wish, on any bounded interval. This is Weierstrass's own route to his approximation theorem.
+
+::: {.formula}
+**When nothing changes any more**, $u_t = 0$, and in two dimensions $u_{xx} + u_{yy} = 0$ (Laplace's equation). The value at the centre of a disc is then the average over the rim.
+
+**Other shapes and materials** lead to $\big(p(x)y'\big)' - q(x)y + \lambda r(x)y = 0$ with $p, r > 0$ (Sturm–Liouville). With suitable end conditions, eigenfunctions of different eigenvalues satisfy $\int y_my_n\,r\,dx = 0$.
+:::
+
 ## Regular singular points
 
 ::: {.formula}
@@ -63,8 +96,8 @@ Bessel's equation $t^2y'' + ty' + (t^2 - \nu^2)y = 0$ has $p_0 = 1$ and $q_0 = -
 
 ## Read further
 
-- Diffy Qs: [power series](https://www.jirka.org/diffyqs/html/powerseries_section.html), [series solutions](https://www.jirka.org/diffyqs/html/seriessols_section.html), [Frobenius](https://www.jirka.org/diffyqs/html/frobenius_section.html)
-- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapter 21, into the complex plane
+- Diffy Qs: [power series](https://www.jirka.org/diffyqs/html/powerseries_section.html), [series solutions](https://www.jirka.org/diffyqs/html/seriessols_section.html), [Frobenius](https://www.jirka.org/diffyqs/html/frobenius_section.html), ★ [heat equation](https://www.jirka.org/diffyqs/html/heateq_section.html), ★ [steady states](https://www.jirka.org/diffyqs/html/dirich_section.html), ★ [Sturm–Liouville](https://www.jirka.org/diffyqs/html/slproblems_section.html)
+- [Exploring ODEs](https://people.maths.ox.ac.uk/trefethen/ExplODE/): Chapter 21, into the complex plane; ★ Chapter 22, towards partial differential equations
 
 ## From the class
 

@@ -3,7 +3,7 @@ title: "7. The Laplace transform"
 ---
 
 ::: {.status}
-Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
+Weeks 8 and 9. Outline drafted by Claude, revised 29 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}
@@ -82,7 +82,7 @@ Read the last line as a sum: the forcing is a row of small hammer blows, and the
 
 ## Read further
 
-- Diffy Qs: [the transform](https://www.jirka.org/diffyqs/html/laplace_section.html), [derivatives and ODEs](https://www.jirka.org/diffyqs/html/transformsofders_section.html), [convolution](https://www.jirka.org/diffyqs/html/convolution_section.html), [delta and impulse](https://www.jirka.org/diffyqs/html/diracdelta_section.html), [PDEs with the transform](https://www.jirka.org/diffyqs/html/laplacepde_section.html), [longer table](https://www.jirka.org/diffyqs/html/laplacelist_appendix.html)
+- Diffy Qs: [the transform](https://www.jirka.org/diffyqs/html/laplace_section.html), [derivatives and ODEs](https://www.jirka.org/diffyqs/html/transformsofders_section.html), [convolution](https://www.jirka.org/diffyqs/html/convolution_section.html), [delta and impulse](https://www.jirka.org/diffyqs/html/diracdelta_section.html), ★ [PDEs with the transform](https://www.jirka.org/diffyqs/html/laplacepde_section.html), [longer table](https://www.jirka.org/diffyqs/html/laplacelist_appendix.html)
 
 ## From the class
 

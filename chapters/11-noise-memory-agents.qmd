@@ -3,7 +3,7 @@ title: "11. Noise, memory and agents"
 ---
 
 ::: {.status}
-Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse. Extension reading.
+Extension reading, for any week. Outline drafted by Claude, 25 December 2026. Not yet checked by Dr. Tse.
 :::
 
 ::: {.phenomenon}

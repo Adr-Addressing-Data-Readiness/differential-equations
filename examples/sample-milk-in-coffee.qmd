@@ -3,7 +3,7 @@ title: "When should I add the milk?"
 ---
 
 ::: {.status}
-**Sample written by Claude** to show the format. It is not student work. Kind: a model. Chapter: 1.
+**Sample written by Claude** to show the format. It is not student work. Kind: a model. Chapter: 2.
 :::
 
 ## What I noticed
@@ -38,4 +38,4 @@ I kept the same $k$ for both cups. The fuller cup should cool a little more slow
 
 ## Sources and help
 
-The cooling law is in [Chapter 1](../chapters/01-writing-down.qmd). Claude wrote this whole page as a sample.
+The cooling law is in [Chapter 2](../chapters/02-writing-down.qmd). Claude wrote this whole page as a sample.

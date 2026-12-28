@@ -39,18 +39,19 @@ A differential equation says how something changes. Writing one down for what yo
 
 ## Where to start
 
+- **[Week by week](schedule.qmd).** What each class is about. Fridays (★) are for MATH 321.
 - **[Chapters](chapters/index.qmd).** Objectives, key formulas and the smallest useful examples.
 - **[Calculators](calculators/index.qmd).** Slope fields, phase planes, solution graphs and matrices, in one file that works offline. Take a copy and make it yours.
 - **[From the class](examples/index.qmd).** Models and examples made by students.
 - **[Contribute](contribute/index.qmd).** Send in your own.
 
-## The eleven chapters
+## The chapters
 
 | | |
 |---|---|
-| Models | [1. Writing down a differential equation](chapters/01-writing-down.qmd) |
-| One variable | [2. First-order equations](chapters/02-first-order.qmd), [3. When equilibria change](chapters/03-bifurcation.qmd) |
-| Motion | [4. Oscillation](chapters/04-oscillation.qmd), [5. Linear systems](chapters/05-linear-systems.qmd), [6. Nonlinear systems and chaos](chapters/06-nonlinear-systems.qmd) |
-| Methods | [7. The Laplace transform](chapters/07-laplace.qmd), [8. Series and singular points](chapters/08-series.qmd), [9. Small parameters](chapters/09-small-parameters.qmd) |
-| MATH 321 | [10. Fourier series and partial differential equations](chapters/10-fourier-pde.qmd) |
+| The idea | [1. Anti-differentiation](chapters/01-anti-differentiation.qmd), [2. Writing one down](chapters/02-writing-down.qmd) |
+| One variable | [3. First-order equations](chapters/03-first-order.qmd), [4. Small parameters](chapters/04-small-parameters.qmd), [5. When equilibria change](chapters/05-bifurcation.qmd) |
+| Motion | [6. Oscillation](chapters/06-oscillation.qmd) |
+| Methods | [7. The Laplace transform](chapters/07-laplace.qmd), [8. Series and singular points](chapters/08-series.qmd) |
+| Systems | [9. Linear systems](chapters/09-linear-systems.qmd), [10. Nonlinear systems and chaos](chapters/10-nonlinear-systems.qmd) |
 | Beyond | [11. Noise, memory and agents](chapters/11-noise-memory-agents.qmd) |

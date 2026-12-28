@@ -15,6 +15,7 @@ website:
   page-navigation: true
   navbar:
     left:
+      - { text: "Week by week", href: schedule.qmd }
       - { text: "Chapters", href: chapters/index.qmd }
       - { text: "Calculators", href: calculators/index.qmd }
       - { text: "From the class", href: examples/index.qmd }
@@ -22,20 +23,19 @@ website:
   sidebar:
     style: floating
     contents:
-      - chapters/index.qmd
-      - section: "Both courses"
+      - schedule.qmd
+      - section: chapters/index.qmd
         contents:
-          - chapters/01-writing-down.qmd
-          - chapters/02-first-order.qmd
-          - chapters/03-bifurcation.qmd
-          - chapters/04-oscillation.qmd
-          - chapters/05-linear-systems.qmd
-          - chapters/06-nonlinear-systems.qmd
+          - chapters/01-anti-differentiation.qmd
+          - chapters/02-writing-down.qmd
+          - chapters/03-first-order.qmd
+          - chapters/04-small-parameters.qmd
+          - chapters/05-bifurcation.qmd
+          - chapters/06-oscillation.qmd
           - chapters/07-laplace.qmd
           - chapters/08-series.qmd
-          - chapters/09-small-parameters.qmd
-      - section: "MATH 321"
-        contents: [chapters/10-fourier-pde.qmd]
+          - chapters/09-linear-systems.qmd
+          - chapters/10-nonlinear-systems.qmd
       - section: "Further reading"
         contents: [chapters/11-noise-memory-agents.qmd, chapters/coverage.qmd]
   page-footer:
